@@ -34,6 +34,11 @@ while running:
     # fill the screen with a color to wipe away anything from last frame
     screen.fill("white")
 
+        #####..check collisions..#####
+    # collision_sprites = pygame.sprite.spritecollide(player, someother_sprite, True)
+    # if collision_sprites:
+    #     print(collision_sprites[0])
+
     # RENDER YOUR GAME HERE
     all_sprites.update(dt)  # update the sprites, stars, player, etc. here in this one statement.
 
