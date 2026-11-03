@@ -3,12 +3,17 @@ import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player 
 
+def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
+    resize = pygame.transform.scale(image,(x, y))
+    return resize
+
 # pygame setup
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((800, 800))
 clock = pygame.time.Clock()
 running = True
 clock = pygame.time.Clock()  #helper for framerate
+bg = pygame.image.load('img/bg1.png') #loads the background image
 
 
 #####..initializing the sprites..#####
@@ -31,8 +36,8 @@ while running:
             running = False
         #in the event loop we can make events.. 
 
-    # fill the screen with a color to wipe away anything from last frame
-    screen.fill("white")
+    # draw the background image
+    screen.blit(resizeimg(bg,800,800),(0,0)) # draws the background image and resizes it to the screensize 
 
         #####..check collisions..#####
     # collision_sprites = pygame.sprite.spritecollide(player, someother_sprite, True)
