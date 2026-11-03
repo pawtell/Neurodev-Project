@@ -28,7 +28,7 @@ coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 #####..initializing the sprites..#####
 #####............................#####
 coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
-coin = coin.Coin(coin_surf, (screen_width/2,screen_height-80), coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
+coin_sprite = coin.Coin(coin_surf, (screen_width/2,screen_height-80), coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
 player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
 player_sprite = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
 
@@ -53,9 +53,9 @@ while running:
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
         #####..check collisions..#####
-    #collision_sprites = pygame.sprite.spritecollide(player, coin, True)
-    #if collision_sprites:
-    #    print(collision_sprites[0])
+    collision_sprites = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)  #True, to kill the coin sprite
+    if collision_sprites:
+        print(collision_sprites[0])
 
     # RENDER YOUR GAME HERE
     
