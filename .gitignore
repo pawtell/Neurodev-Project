@@ -1,0 +1,66 @@
+==============================
+Python Virtual Environments
+==============================
+
+.venv/ venv/ env/ ENV/
+
+==============================
+Python Cache Files
+==============================
+
+pycache/ *.py[cod] *$py.class
+# Python cache files
+__pycache__/
+*.py[cod]
+
+==============================
+Python Build / Distribution
+==============================
+
+build/ dist/ *.egg-info/ .eggs/ wheels/
+
+==============================
+Testing / Coverage
+==============================
+
+.pytest_cache/ .coverage htmlcov/ .tox/ .nox/
+
+==============================
+IDE / Editor Settings
+==============================
+
+.vscode/ .idea/ *.sublime-workspace *.sublime-project
+
+==============================
+OS Generated Files
+==============================
+
+.DS_Store Thumbs.db Desktop.ini
+
+==============================
+Logs and Temporary Files
+==============================
+
+*.log *.tmp *.temp *.bak *.swp *.swo
+
+==============================
+Environment Variables / Secrets
+==============================
+
+.env .env.* !.env.example
+
+==============================
+Pygame / Game Generated Files
+==============================
+
+*.sav *.save *.cache
+
+==============================
+Jupyter Notebooks
+==============================
+
+.ipynb_checkpoints/
+
+==============================
+MSYS2 / Local Python
+==============================

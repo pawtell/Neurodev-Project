@@ -2,56 +2,13 @@
 import pygame
 from os.path import join
 
-# pygame setup
-pygame.init()
-screen = pygame.display.set_mode((800, 800))
-clock = pygame.time.Clock()
-running = True
-clock = pygame.time.Clock()  #helper for framerate
+
+def display_timer(screen, start_time):
+    font = pygame.font.Font(None, 32)
+    current_time = (pygame.time.get_ticks() - start_time)  // 1000
+    text_surface = font.render(str(current_time), True, 'red')
+    text_rect = text_surface.get_frect(midbottom = (400, 50))
+    screen.blit(text_surface, text_rect)
+    pygame.draw.rect(screen, 'red', text_rect.inflate(20, 20).move(0, -2), 5, 10)
 
 
-#####..initializing the sprites..#####
-#####............................#####
-#all_sprites = pygame.sprite.Group()  #initialization for displaying sprite
-#player = player.Player(all_sprites)  #when creating a class sprite player, pass sprite group as a group argument
-
-
-#creating a custom event for the event loop..
-#custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
-
-
-def display_timer():
-    start_time = pygame.time.get_ticks()
-    print(start_time)
-
-
-
-
-while running:
-    dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
-    # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        #in the event loop we can make events.. 
-
-    # fill the screen with a color to wipe away anything from last frame
-    screen.fill("white")
-
-        #####..check collisions..#####
-    # collision_sprites = pygame.sprite.spritecollide(player, someother_sprite, True)
-    # if collision_sprites:
-    #     print(collision_sprites[0])
-
-    # RENDER YOUR GAME HERE
-    #all_sprites.update(dt)  # update the sprites, stars, player, etc. here in this one statement.
-
-    display_timer()
-
-    # flip() the display to put your work on screen
-    pygame.display.flip()
-
-    clock.tick(60)  # limits FPS to 60
-
-pygame.quit()
