@@ -18,11 +18,16 @@ clock = pygame.time.Clock()  #helper for framerate
 bg = pygame.image.load('img/bg1.png') #loads the background image
 
 
+######   DECLARE SURFACE IMAGE   ######
+coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
+
+
 #####..initializing the sprites..#####
 #####............................#####
-all_sprites = pygame.sprite.Group()  #initialization for displaying sprite
-player.player = player.Player(all_sprites)  #when creating a class sprite player, pass sprite group as a group argument
-
+player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
+player = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
+coin_sprites = pygame.sprite.Group()
+coin = coin.Coin(coin_surf, (40,40), coin_sprites)
 
 #creating a custom event for the event loop..
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
@@ -47,12 +52,13 @@ while running:
     #     print(collision_sprites[0])
 
     # RENDER YOUR GAME HERE
-    all_sprites.update(dt)  # update the sprites, stars, player, etc. here in this one statement.
+    coin_sprites.draw(screen)  #draw the coin onto the screen
+    #player_sprites.update()  # update the sprites, stars, player, etc. here in this one statement, could pass dt as arg
 
     display_timer(screen, start_time)
 
     # flip() the display to put your work on screen
-    pygame.display.flip()
+    pygame.display.update()
 
     clock.tick(60)  # limits FPS to 60
 
