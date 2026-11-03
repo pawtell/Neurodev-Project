@@ -2,7 +2,7 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player 
-from UI.Timer import display_timer
+from UI.timer import display_timer
 from UI.pause_menu import PauseMenu
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
@@ -11,8 +11,9 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
-start_time = pygame.time.get_ticks()
-screen = pygame.display.set_mode((800, 720))
+start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
+screen_width, screen_height = 800, 720
+screen = pygame.display.set_mode((screen_width, screen_height))
 pause_menu = PauseMenu(screen)
 clock = pygame.time.Clock()
 running = True
@@ -28,8 +29,8 @@ coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 #####............................#####
 player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
 player_sprite = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
-coin_sprites = pygame.sprite.Group()
-coin = coin.Coin(coin_surf, (40,40), coin_sprites)
+coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
+coin = coin.Coin(coin_surf, (40,40), coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
 
 #creating a custom event for the event loop..
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
@@ -49,7 +50,7 @@ while running:
         #in the event loop we can make events.. 
 
     # draw the background image
-    screen.blit(resizeimg(bg,800,720),(0,0)) # draws the background image and resizes it to the screensize 
+    screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
         #####..check collisions..#####
     # collision_sprites = pygame.sprite.spritecollide(player, someother_sprite, True)
