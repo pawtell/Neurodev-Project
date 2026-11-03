@@ -27,7 +27,7 @@ coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 #####..initializing the sprites..#####
 #####............................#####
 player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
-player = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
+player_sprite = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
 coin_sprites = pygame.sprite.Group()
 coin = coin.Coin(coin_surf, (40,40), coin_sprites)
 
@@ -57,6 +57,10 @@ while running:
     #     print(collision_sprites[0])
 
     # RENDER YOUR GAME HERE
+    
+    player_sprites.update(dt) # update player movement and animation
+    player_sprites.draw(screen) # draw player
+    
     coin_sprites.draw(screen)  #draw the coin onto the screen
     #player_sprites.update()  # update the sprites, stars, player, etc. here in this one statement, could pass dt as arg
 
