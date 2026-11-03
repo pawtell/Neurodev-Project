@@ -2,7 +2,8 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player 
-from UI.timer import display_timer
+from UI.Timer import display_timer
+from UI.pause_menu import PauseMenu
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -12,6 +13,7 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 pygame.init()
 start_time = pygame.time.get_ticks()
 screen = pygame.display.set_mode((800, 720))
+pause_menu = PauseMenu(screen)
 clock = pygame.time.Clock()
 running = True
 clock = pygame.time.Clock()  #helper for framerate
@@ -41,6 +43,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        
+        # TODO: freeze timer while paused
+        pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         #in the event loop we can make events.. 
 
     # draw the background image
@@ -56,6 +61,8 @@ while running:
     #player_sprites.update()  # update the sprites, stars, player, etc. here in this one statement, could pass dt as arg
 
     display_timer(screen, start_time)
+
+    pause_menu.draw()  #draws the pause menu if the game is paused
 
     # flip() the display to put your work on screen
     pygame.display.update()
