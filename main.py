@@ -2,6 +2,7 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player 
+from UI.timer import display_timer
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -9,7 +10,8 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
-screen = pygame.display.set_mode((800, 800))
+start_time = pygame.time.get_ticks()
+screen = pygame.display.set_mode((800, 720))
 clock = pygame.time.Clock()
 running = True
 clock = pygame.time.Clock()  #helper for framerate
@@ -37,7 +39,7 @@ while running:
         #in the event loop we can make events.. 
 
     # draw the background image
-    screen.blit(resizeimg(bg,800,800),(0,0)) # draws the background image and resizes it to the screensize 
+    screen.blit(resizeimg(bg,800,720),(0,0)) # draws the background image and resizes it to the screensize 
 
         #####..check collisions..#####
     # collision_sprites = pygame.sprite.spritecollide(player, someother_sprite, True)
@@ -47,6 +49,7 @@ while running:
     # RENDER YOUR GAME HERE
     all_sprites.update(dt)  # update the sprites, stars, player, etc. here in this one statement.
 
+    display_timer(screen, start_time)
 
     # flip() the display to put your work on screen
     pygame.display.flip()
