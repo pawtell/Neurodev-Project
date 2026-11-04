@@ -2,7 +2,7 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player 
-from UI.timer import display_timer
+from UI.Timer import display_timer
 from UI.pause_menu import PauseMenu
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
