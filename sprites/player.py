@@ -39,7 +39,7 @@ class Player(pygame.sprite.Sprite):
         # Animation variables
         self.frame_index = 0
         self.animation_time = 0
-        self.animation_speed = 10 # frames per second
+        self.animation_speed = 24# frames per second
 
     def update(self, dt):
         # check which keys are pressed
