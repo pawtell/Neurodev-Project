@@ -1,7 +1,7 @@
 # Example file showing a basic pygame "game loop"
 import pygame
 from os.path import join
-from sprites import coin, enemy, platform, player 
+from sprites import coin, enemy, platform, player , trap
 from UI.Timer import display_timer
 from UI.pause_menu import PauseMenu
 
@@ -9,10 +9,12 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
     resize = pygame.transform.scale(image,(x, y))
     return resize
 
+
 # pygame setup
 pygame.init()
 start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
 screen_width, screen_height = 800, 720
+tile_size = 40
 screen = pygame.display.set_mode((screen_width, screen_height))
 pause_menu = PauseMenu(screen)
 clock = pygame.time.Clock()
@@ -23,15 +25,20 @@ bg = pygame.image.load('img/bg1.png') #loads the background image
 
 ######   DECLARE SURFACE IMAGE   ######
 coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
+trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 
 
+# 20x18 tiles in game   .................. can only go from (x_pos=(0-19), y_pos=(0-17)) if using bottomleft=
+coin_x_pos, coin_y_pos = 18, 17
+trap_x_pos, trap_y_pos = 17, 17
 #####..initializing the sprites..#####
 #####............................#####
 coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
-coin_sprite = coin.Coin(coin_surf, (screen_width/2,screen_height-80), coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
+coin_sprite = coin.Coin(coin_surf, coin_x_pos, coin_y_pos, tile_size, coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
 player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
 player_sprite = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
-
+trap_sprites = pygame.sprite.Group()
+trap_sprite = trap.Trap(trap_surf, trap_x_pos, trap_y_pos, tile_size, trap_sprites)
 #creating a custom event for the event loop..
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
 
@@ -40,8 +47,7 @@ player_sprite = player.Player(player_sprites)  #when creating a class sprite pla
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
     # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
-    for event in pygame.event.get():
+    for event in pygame.event.get():    # pygame.QUIT event means the user clicked X to close your window
         if event.type == pygame.QUIT:
             running = False
         
@@ -52,24 +58,22 @@ while running:
     # draw the background image
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
-        #####..check collisions..#####
-    collision_sprites = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)  #True, to kill the coin sprite
-    if collision_sprites:
-        print(collision_sprites[0])
-
-    # RENDER YOUR GAME HERE
+    #####..check collisions..#####
+    player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)  #True, to kill the coin sprite
+    player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True)  #True, to kill player sprite
+    if player_coin_collisions:
+        print(player_coin_collisions[0])
     
     player_sprites.update(dt) # update player movement and animation
+
     player_sprites.draw(screen) # draw player
-    
     coin_sprites.draw(screen)  #draw the coin onto the screen
-    #player_sprites.update()  # update the sprites, stars, player, etc. here in this one statement, could pass dt as arg
+    trap_sprites.draw(screen)
 
     display_timer(screen, start_time)
 
     pause_menu.draw()  #draws the pause menu if the game is paused
 
-    # flip() the display to put your work on screen
     pygame.display.update()
 
     clock.tick(60)  # limits FPS to 60
