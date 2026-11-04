@@ -4,6 +4,7 @@ from os.path import join
 from sprites import coin, enemy, platform, player 
 from UI.Timer import display_timer
 from UI.pause_menu import PauseMenu
+from pytmx.util_pygame import load_pygame
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -23,6 +24,13 @@ bg = pygame.image.load('img/bg1.png') #loads the background image
 
 ######   DECLARE SURFACE IMAGE   ######
 coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
+
+### MAP SETUP###
+#def setup(self):
+map = load_pygame(join('maps', 'testmap40.tmx')) # loads the map and sets it to the map variable
+
+
+    
 
 
 #####..initializing the sprites..#####
