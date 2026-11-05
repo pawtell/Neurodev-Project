@@ -42,7 +42,12 @@ trap_sprite = trap.Trap(trap_surf, trap_x_pos, trap_y_pos, tile_size, trap_sprit
 #creating a custom event for the event loop..
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
 
+# collision detection using hitboxes.
+def hitbox_collision(sprite_a, sprite_b):
+    box_a = getattr(sprite_a, 'hitbox', sprite_a.rect)
+    box_b = getattr(sprite_b, 'hitbox', sprite_b.rect)
 
+    return box_a.colliderect(box_b)
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
@@ -59,8 +64,8 @@ while running:
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
     #####..check collisions..#####
-    player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)  #True, to kill the coin sprite
-    player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True)  #True, to kill player sprite
+    player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision) # True, to kill the coin sprite
+    player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True, collided=hitbox_collision) # True, to kill player sprite
     if player_coin_collisions:
         print(player_coin_collisions[0])
     

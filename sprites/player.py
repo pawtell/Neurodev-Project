@@ -18,6 +18,11 @@ class Player(pygame.sprite.Sprite):
         self.image = self.idle_frames[0]
         self.rect = self.image.get_rect(bottomleft=(100,700)) 
 
+        # Smaller collision box: 50% of image width, 80% of image height.
+        self.hitbox = pygame.Rect(0, 0, max(1, int(self.rect.width * 0.5)), max(1, int(self.rect.height * 0.8)))
+        # Align their bottom centers
+        self.hitbox.midbottom = self.rect.midbottom
+
         # stores players position for precise movement
         self.position = pygame.Vector2(self.rect.topleft)  
 
@@ -115,4 +120,5 @@ class Player(pygame.sprite.Sprite):
             self.facing_right = True
 
         self.animate(dt)
-
+        # Make sure that hitbox follows players position
+        self.hitbox.midbottom = self.rect.midbottom
