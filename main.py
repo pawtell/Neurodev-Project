@@ -4,6 +4,7 @@ from os.path import join
 from sprites import coin, enemy, platform, player , trap
 from UI.Timer import display_timer
 from UI.pause_menu import PauseMenu
+from sprites.tiles import *
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -43,7 +44,6 @@ trap_sprite = trap.Trap(trap_surf, trap_x_pos, trap_y_pos, tile_size, trap_sprit
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
 
 
-
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
     # poll for events
@@ -57,6 +57,9 @@ while running:
 
     # draw the background image
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
+
+    #draw map
+    mapsetup(screen)
 
     #####..check collisions..#####
     player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)  #True, to kill the coin sprite
