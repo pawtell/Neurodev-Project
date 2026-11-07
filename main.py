@@ -29,7 +29,7 @@ coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 
 
-# 20x18 tiles in game   .................. can only go from (x_pos=(0-19), y_pos=(0-17)) if using bottomleft=
+# 40x40 tiles in game   .................. can only go from (x_pos=(0-19), y_pos=(0-17)) if using bottomleft=
 coin_x_pos, coin_y_pos = 18, 17
 trap_x_pos, trap_y_pos = 17, 17
 #####..initializing the sprites..#####
