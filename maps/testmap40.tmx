@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="18" tilewidth="40" tileheight="40" infinite="0" nextlayerid="3" nextobjectid="24">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="18" tilewidth="40" tileheight="40" infinite="0" nextlayerid="4" nextobjectid="24">
  <tileset firstgid="1" source="simpletilesresized.tsx"/>
- <layer id="1" name="tiles" width="20" height="18">
+ <layer id="3" name="tiles" width="20" height="18">
   <data encoding="csv">
 22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,
 23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,
