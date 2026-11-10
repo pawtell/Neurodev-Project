@@ -22,7 +22,7 @@ class PauseMenu:
         self.text_rect = self.text_surface.get_rect(center=(screen.get_rect().center))
 
         # loads the music that will play during paused
-        pygame.mixer.music.load("sfx/elevator.mp3")
+        #pygame.mixer.music.load("sfx/elevator.mp3")
 
 
     # Called for every event in main.py's event loop.

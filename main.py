@@ -65,10 +65,9 @@ while running:
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
     #draw map
-    mapsetup(screen, player_sprite)
+    col = mapsetup(screen, player_sprite)
+    #colcheckx(col, player_sprite)
 
-    # check map collisions :)
-    #if 
 
 
     #####..check collisions..#####
