@@ -4,7 +4,7 @@ from os.path import join
 from sprites import coin, enemy, platform, player , trap
 from UI.Timer import display_timer
 from UI.pause_menu import PauseMenu
-from sprites.tiles import *
+from maps.tiles import *
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -66,6 +66,10 @@ while running:
 
     #draw map
     mapsetup(screen)
+
+    # check map collisions :)
+    #if 
+
 
     #####..check collisions..#####
     player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision) # True, to kill the coin sprite
