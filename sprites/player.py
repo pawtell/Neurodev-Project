@@ -45,7 +45,7 @@ class Player(pygame.sprite.Sprite):
         self.jump_strength = -450
 
         # Temporary floor invinsible 
-        self.ground_y = 700
+        self.ground_y = 640
 
         # Check if player is on ground
         self.on_ground = True

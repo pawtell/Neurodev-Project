@@ -24,12 +24,18 @@ def colcheckx(collisions,player):
     for obj in collisions:
          if obj.colliderect(player.hitbox):
               print("collision!")
-              print(player.position)
+              print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
               if player.direction.x > 0: #moving right
-                  #player.position.x = obj.left - player.hitbox.right
-                  pass
+                  player.hitbox.right = obj.left
+                  player.position.x = player.hitbox.centerx
+                  player.rect.centerx = player.hitbox.centerx
+                  #pass
               if player.direction.x < 0: #moving left
-                   pass
+                   player.hitbox.x = obj.right
+                   player.position.x = player.hitbox.centerx
+                   player.rect.centerx = player.hitbox.centerx
+                   #pass
+            
          
 
     
