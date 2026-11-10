@@ -7,12 +7,8 @@ from pytmx.util_pygame import load_pygame
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
          
 
-<<<<<<< Updated upstream
-def mapsetup(screen):
-=======
 def mapsetup(screen,player): # todo set spawn point up here
     collisions = [] # holds the created collisions
->>>>>>> Stashed changes
     map = load_pygame("maps/testmap40.tmx")# loads the map and sets it to the map variable'
     for layer in map.layers: # iterates through every layer on the map to place tiles
         if isinstance(layer,pytmx.TiledTileLayer): # checks if the layer is an object layer
@@ -23,8 +19,6 @@ def mapsetup(screen,player): # todo set spawn point up here
              for object in layer: # for the objects in the object layer
                   col = pygame.Rect(object.x,object.y,object.width,object.height) # creates a rectangle object using the object layer from tiled
                   #pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
-<<<<<<< Updated upstream
-=======
                   collisions.append(col) #appends the created rects to the collisions list
 
     return collisions # return the list of rects
@@ -46,7 +40,6 @@ def colcheckx(collisions,player):
 
 def colchecky(collisions,player):
      pass
->>>>>>> Stashed changes
             
     
 

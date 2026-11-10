@@ -30,8 +30,8 @@ trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 
 
 # 40x40 tiles in game   .................. can only go from (x_pos=(0-19), y_pos=(0-17)) if using bottomleft=
-coin_x_pos, coin_y_pos = 18, 17
-trap_x_pos, trap_y_pos = 17, 17
+coin_x_pos, coin_y_pos = 11, 16
+trap_x_pos, trap_y_pos = 14, 16
 #####..initializing the sprites..#####
 #####............................#####
 coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
@@ -65,7 +65,7 @@ while running:
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
     #draw map
-    mapsetup(screen)
+    mapsetup(screen, player_sprite)
 
     # check map collisions :)
     #if 
@@ -74,8 +74,10 @@ while running:
     #####..check collisions..#####
     player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision) # True, to kill the coin sprite
     player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True, collided=hitbox_collision) # True, to kill player sprite
+    if player_trap_collisions:
+        print(player_trap_collisions)
     if player_coin_collisions:
-        print(player_coin_collisions[0])
+        print(player_coin_collisions)
     
     player_sprites.update(dt) # update player movement and animation
 

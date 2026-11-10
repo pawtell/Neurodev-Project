@@ -24,10 +24,11 @@ class Player(pygame.sprite.Sprite):
         # Start with the first frame
         self.state = "idle"
         self.image = self.idle_frames[0]
-        self.rect = self.image.get_rect(bottomleft=(100,700)) 
+        self.rect = self.image.get_rect(bottomleft=(100,17*40+10)) 
 
         # Smaller collision box: 50% of image width, 80% of image height.
-        self.hitbox = pygame.Rect(0, 0, max(1, int(self.rect.width * 0.5)), max(1, int(self.rect.height * 0.8)))
+        # original width = 116 => 116*0.2 = 23.2 original height = 96 => 96*0.2 = 19.2
+        self.hitbox = pygame.Rect(0, 0, max(1, int(self.rect.width * 0.2)), max(1, int(self.rect.height * 0.2)))
         # Align their bottom centers
         self.hitbox.midbottom = self.rect.midbottom
 
@@ -45,7 +46,7 @@ class Player(pygame.sprite.Sprite):
         self.jump_strength = -450
 
         # Temporary floor invinsible 
-        self.ground_y = 700
+        self.ground_y = 17*40+10  #10 pixel padding from the ground. 
 
         # Check if player is on ground
         self.on_ground = True
