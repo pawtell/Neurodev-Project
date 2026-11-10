@@ -24,10 +24,10 @@ class Player(pygame.sprite.Sprite):
         # Start with the first frame
         self.state = "idle"
         self.image = self.idle_frames[0]
-        self.rect = self.image.get_rect(bottomleft=(100,700)) 
+        self.rect = self.image.get_rect(bottomleft=(740,700)) 
 
         # Smaller collision box: 50% of image width, 80% of image height.
-        self.hitbox = pygame.Rect(0, 0, max(1, int(self.rect.width * 0.5)), max(1, int(self.rect.height * 0.8)))
+        self.hitbox = pygame.Rect(0, 0, max(1, int(self.rect.width * 0.5)), max(1, int(self.rect.height * 0.8))) # creates the collision for the player sprite
         # Align their bottom centers
         self.hitbox.midbottom = self.rect.midbottom
 
