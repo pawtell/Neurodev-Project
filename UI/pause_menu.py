@@ -1,4 +1,5 @@
 import pygame
+from UI.button import Button
 
 # Pause screen: tracks paused/unpaused, listens for ESC,
 # and draws a dim overlay with "Paused" text when paused.
@@ -24,25 +25,29 @@ class PauseMenu:
         # loads the music that will play during paused
         #pygame.mixer.music.load("sfx/elevator.mp3")
 
+        # Buttons: Resume/Quit show while paused, Pause shows in the top-left while playing
+        cx, cy = screen.get_rect().center
+        self.resume_button = Button("Resume", (cx, cy + 60))
+        self.quit_button = Button("Quit", (cx, cy + 125))
+
 
     # Called for every event in main.py's event loop.
     # ESC flips the pause state: paused -> unpaused, unpaused -> paused.
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self.is_paused = not self.is_paused
-
-        #if self.is_paused:
-            #pygame.mixer.music.play(-1)
-            #print("playing music")
-
-        #elif not self.is_paused:
-            #pygame.mixer.music.pause
+        elif self.is_paused:
+            if self.resume_button.is_clicked(event):
+                self.is_paused = False
+            elif self.quit_button.is_clicked(event):
+                pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down
 
     # Draws the pause overlay and text if the game is paused.
     def draw(self):
         if not self.is_paused:
-            return               # not paused: draw nothing
-        
+            return
+
         self.screen.blit(self.overlay)                          # dim the whole screen
         self.screen.blit(self.text_surface, self.text_rect)     # "Paused" on top
-
+        self.resume_button.draw(self.screen)
+        self.quit_button.draw(self.screen)
