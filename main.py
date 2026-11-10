@@ -13,7 +13,8 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
-start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
+#start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
+elapsed_time = 0  # track elapsed time for the timer
 screen_width, screen_height = 800, 720
 tile_size = 40
 screen = pygame.display.set_mode((screen_width, screen_height))
@@ -50,8 +51,11 @@ def hitbox_collision(sprite_a, sprite_b):
 
     return box_a.colliderect(box_b)
 
+
+
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
+    
     # poll for events
     for event in pygame.event.get():    # pygame.QUIT event means the user clicked X to close your window
         if event.type == pygame.QUIT:
@@ -69,22 +73,24 @@ while running:
     #colcheckx(col, player_sprite)
 
 
+    # ---------- GAME LOGIC: only runs when not paused ----------
+    if not pause_menu.is_paused:
+        #####..check collisions..#####
+        player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
+        player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True, collided=hitbox_collision)
+        if player_coin_collisions:
+            print(player_coin_collisions[0])
 
-    #####..check collisions..#####
-    player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision) # True, to kill the coin sprite
-    player_trap_collisions = pygame.sprite.spritecollide(trap_sprite, player_sprites, True, collided=hitbox_collision) # True, to kill player sprite
-    if player_trap_collisions:
-        print(player_trap_collisions)
-    if player_coin_collisions:
-        print(player_coin_collisions)
-    
-    player_sprites.update(dt) # update player movement and animation
+        player_sprites.update(dt)  # movement, gravity, animation (and keyboard polling)
+        elapsed_time += dt # add the time elapsed since the last frame in milliseconds
+
+    # ---------- DRAWING: always runs, so the frozen world stays visible ----------
 
     player_sprites.draw(screen) # draw player
     coin_sprites.draw(screen)  #draw the coin onto the screen
     trap_sprites.draw(screen)
 
-    display_timer(screen, start_time)
+    display_timer(screen, elapsed_time)
 
     pause_menu.draw()  #draws the pause menu if the game is paused
 
