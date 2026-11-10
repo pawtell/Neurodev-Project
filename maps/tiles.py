@@ -7,7 +7,12 @@ from pytmx.util_pygame import load_pygame
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
          
 
+<<<<<<< Updated upstream
 def mapsetup(screen):
+=======
+def mapsetup(screen,player): # todo set spawn point up here
+    collisions = [] # holds the created collisions
+>>>>>>> Stashed changes
     map = load_pygame("maps/testmap40.tmx")# loads the map and sets it to the map variable'
     for layer in map.layers: # iterates through every layer on the map to place tiles
         if isinstance(layer,pytmx.TiledTileLayer): # checks if the layer is an object layer
@@ -18,6 +23,30 @@ def mapsetup(screen):
              for object in layer: # for the objects in the object layer
                   col = pygame.Rect(object.x,object.y,object.width,object.height) # creates a rectangle object using the object layer from tiled
                   #pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
+<<<<<<< Updated upstream
+=======
+                  collisions.append(col) #appends the created rects to the collisions list
+
+    return collisions # return the list of rects
+     
+def colcheckx(collisions,player):
+    for obj in collisions:
+         if obj.colliderect(player.hitbox):
+              #print("collision!")
+              #print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
+              if player.direction.x > 0: #checks if the player was heading a certain direction
+                  player.hitbox.right = obj.left #sets the player hitboxes right edge to be equal to the object rect left edge
+                  player.position.x = player.hitbox.centerx #sets the players position on the x scale to be equal to the player's hitbox /2 (the middle)
+                  player.rect.centerx = player.hitbox.centerx # sets the player rect center(different from hitbox ) to equal the same position as the player hitbox
+
+              if player.direction.x < 0: #moving left same code applies just for moving to the left
+                   player.hitbox.x = obj.right
+                   player.position.x = player.hitbox.centerx
+                   player.rect.centerx = player.hitbox.centerx
+
+def colchecky(collisions,player):
+     pass
+>>>>>>> Stashed changes
             
     
 
