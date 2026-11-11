@@ -79,7 +79,7 @@ while running:
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:
         #####..check collisions..#####
-        player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True)
+        player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
         player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
         # for coin in coin_sprites:
         #     collision = player_sprite.hitbox.colliderect(coin.rect)
@@ -105,6 +105,9 @@ while running:
 
     # Draw player hitbox (green)
     pygame.draw.rect(screen, "green", player_sprite.hitbox, 1)
+    # Draw player's full rectangle in red
+    pygame.draw.rect(screen, "red", player_sprite.rect, 2)
+    # Rectangle around visible pixels (green)
 
     elapsed_time += dt # add the time elapsed since the last frame in milliseconds
 
