@@ -2,7 +2,7 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player , trap
-from UI.Timer import display_timer
+from UI import Timer
 from UI.pause_menu import PauseMenu
 from maps.tiles import *
 
@@ -13,15 +13,16 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
-#start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
 elapsed_time = 0  # track elapsed time for the timer
-screen_width, screen_height = 800, 720
-tile_size = 40
-screen = pygame.display.set_mode((screen_width, screen_height))
-bg = pygame.image.load(join('img', 'bg1.png')).convert()
-bg = pygame.transform.scale(bg, (screen_width, screen_height))
+SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
+TILE_SIZE = 40
+coins_collected = 0
+TOTAL_HEARTS = 3
+time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+background = pygame.image.load(join('img', 'bg1.png')).convert()
+background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
 pause_menu = PauseMenu(screen)
-clock = pygame.time.Clock()
 running = True
 clock = pygame.time.Clock()  #helper for framerate
 
@@ -38,12 +39,12 @@ trap_xy_positions = [(1,16), (13,16), (12,5), (9, 2)]
 #####............................#####
 coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
 for x,y in coin_xy_positions:
-    coin_sprite = coin.Coin(coin_surf, x, y, tile_size, coin_sprites)           #coin_sprite = coin.Coin(coin_surf, coin_x_pos, coin_y_pos, tile_size, coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
+    coin_sprite = coin.Coin(coin_surf, x, y, TILE_SIZE, coin_sprites)           #coin_sprite = coin.Coin(coin_surf, coin_x_pos, coin_y_pos, tile_size, coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
 player_sprites = pygame.sprite.Group()  #initialization for displaying sprite
-player_sprite = player.Player(player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
+player_sprite = player.Player(TOTAL_HEARTS, player_sprites)  #when creating a class sprite player, pass sprite group as a group argument
 trap_sprites = pygame.sprite.Group()
 for x,y in trap_xy_positions:
-    trap_sprite = trap.Trap(trap_surf, x, y, tile_size, trap_sprites)           #trap_sprite = trap.Trap(trap_surf, trap_x_pos, trap_y_pos, tile_size, trap_sprites)
+    trap_sprite = trap.Trap(trap_surf, x, y, TILE_SIZE, trap_sprites)           #trap_sprite = trap.Trap(trap_surf, trap_x_pos, trap_y_pos, tile_size, trap_sprites)
 #creating a custom event for the event loop..
 #custom_event = pygame.event.custom_type()  #meteor_event can now be checked as custom event in the event loop in gameloop.
 
@@ -58,7 +59,8 @@ def hitbox_collision(sprite_a, sprite_b):
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
-    
+    elapsed_time += dt # add the time elapsed since the last frame in milliseconds
+
     # poll for events
     for event in pygame.event.get():    # pygame.QUIT event means the user clicked X to close your window
         if event.type == pygame.QUIT:
@@ -69,7 +71,7 @@ while running:
         #in the event loop we can make events.. 
 
     # draw the background image
-    screen.blit(bg,(0,0)) # draws the background image and resizes it to the screensize 
+    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     player_sprites.update(dt) # update player movement and animation
     #draw map
     col = mapsetup(screen, player_sprite)
@@ -81,22 +83,15 @@ while running:
         #####..check collisions..#####
         player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
         player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
-        # for coin in coin_sprites:
-        #     collision = player_sprite.hitbox.colliderect(coin.rect)
 
-        #     print("PLAYER HITBOX:", player_sprite.hitbox)
-        #     print("COIN RECT:", coin.rect)
-        #     print("COLLISION:", collision)
-
-        #     if collision:
-        #         coin.kill()
-        if player_trap_collisions:
+        if player_trap_collisions and player_sprite.total_hearts>= 0:
+            player_sprite.update_health(-1)
+            if player_sprite.is_dead():
                 player_sprite.kill()
-        # for coin in player_coin_collisions:
-        #     print(player_coin_collisions)
-        #     coin_sprite.kill()
+        if player_coin_collisions:
+            coins_collected += 1
 
-        # Draw actual sprite rectangles (red)
+    #--------------DEBUGGING CODE for coin, trap, player rects and checking for collisions------------#
     for sprite in coin_sprites:
         pygame.draw.rect(screen, "red", sprite.rect, 1)
 
@@ -109,20 +104,15 @@ while running:
     pygame.draw.rect(screen, "red", player_sprite.rect, 2)
     # Rectangle around visible pixels (green)
 
-    elapsed_time += dt # add the time elapsed since the last frame in milliseconds
-
     # ---------- DRAWING: always runs, so the frozen world stays visible ----------
 
     player_sprites.draw(screen) # draw player
     coin_sprites.draw(screen)  #draw the coin onto the screen
     trap_sprites.draw(screen)
-
-    display_timer(screen, elapsed_time)
+    Timer.display_timer(screen, elapsed_time, time_limit)
 
     pause_menu.draw()  #draws the pause menu if the game is paused
 
     pygame.display.update()
-
-    clock.tick(60)  # limits FPS to 60
 
 pygame.quit()

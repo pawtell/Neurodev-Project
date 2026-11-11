@@ -10,9 +10,10 @@ FALL_FRAME_COUNT = 3
 
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, groups):
+    def __init__(self, total_hearts, groups):
         # Initialize the parent Sprite class and add player to the group
         super().__init__(groups)
+        self.total_hearts = total_hearts
 
         # Load each frame into a list
         self.walk_frames = self.load_frames("WALK.png", WALK_FRAME_COUNT)
@@ -24,7 +25,7 @@ class Player(pygame.sprite.Sprite):
         # Start with the first frame
         self.state = "idle"
         self.image = self.idle_frames[0]
-        self.rect = self.image.get_rect(bottomleft=(100,17*40+10)) 
+        self.rect = self.image.get_rect(midbottom=(80+20,17*40+10)) 
 
         # Used to see dimensions of player
         # print("Visible character bounds:", self.image.get_bounding_rect())
@@ -153,6 +154,16 @@ class Player(pygame.sprite.Sprite):
         # anchor = self.rect.midbottom
         self.image = frame
         self.rect = self.image.get_rect(midbottom=(round(self.position.x), round(self.position.y)))
+
+    def update_health(self, heart_lost):
+        self.total_hearts += heart_lost
+        print(f"total lives remaining = {self.total_hearts}")
+        self.position = pygame.Vector2(100, 40*17+10)
+
+    def is_dead(self):
+        if self.total_hearts == 0:
+            return True
+        return False
 
     def update(self, dt):
         # check which keys are pressed
