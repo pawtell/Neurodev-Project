@@ -3,9 +3,9 @@ from os.path import join
 
 
 class Coin(pygame.sprite.Sprite):
-    def __init__(self, surf, x_pos, y_pos, tile_size, groups):
+    def __init__(self, coin_surf, x_pos, y_pos, tile_size, groups):
         super().__init__(groups)
-        self.image = surf
+        self.image = coin_surf
         self.rect = self.image.get_frect(
             width=24,
             height=24,

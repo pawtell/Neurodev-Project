@@ -1,12 +1,28 @@
-# Example file showing a basic pygame "game loop"
 import pygame
-from os.path import join # not needed for now, use for future font imports
-pygame.font.init()
-timer_font = pygame.font.Font(join('fonts', 'Silkscreen-Regular.ttf'), 32) # Create a font for rendering the timer text
+from os.path import join
 
-def display_timer(screen, elapsed_time, time_limit):
-    current_time = int(elapsed_time) 
-    text_surface = timer_font.render(str(time_limit - current_time), False, (240,240,240)) # Render the current time as text in red color
-    text_rect = text_surface.get_frect(midbottom = (400, 50)) # Get the rectangle for the text surface, positioned at the bottom center
-    screen.blit(text_surface, text_rect) # Draw the text on the screen
-    pygame.draw.rect(screen, (240,240,240), text_rect.inflate(20, 20).move(0, -2), 5, 10) # Draw a red rectangle around the timer text
+
+class Timer:
+
+    def __init__(self, time_limit):
+        self.time_limit = time_limit
+        self.elapsed_time = 0
+
+        self.font = pygame.font.Font(join('fonts', 'Silkscreen-Regular.ttf'), 45)
+
+    def update(self, dt):
+        self.elapsed_time += dt  #update the self elapsed time. 
+
+    def get_remaining_time(self):
+        return max(0, self.time_limit - int(self.elapsed_time))  #if we are out of time, the max is 0. 
+
+    def out_of_time(self):
+        return self.elapsed_time >= self.time_limit
+
+    def display(self, screen):
+        remaining_time = self.get_remaining_time()
+        text_surface = self.font.render(str(remaining_time), False, (209, 224, 212))
+        text_rect = text_surface.get_frect(midbottom=(400, 45))
+        pygame.draw.rect(screen, (107, 16, 16), text_rect.move(0,-5))
+        screen.blit(text_surface, text_rect)
+

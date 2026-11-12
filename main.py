@@ -2,7 +2,7 @@
 import pygame
 from os.path import join
 from sprites import coin, enemy, platform, player , trap
-from UI import Timer
+from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
 from maps.tiles import *
 
@@ -13,12 +13,12 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
-elapsed_time = 0  # track elapsed time for the timer
 SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
 TILE_SIZE = 40
 coins_collected = 0
 TOTAL_HEARTS = 3
 time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
+game_timer = Timer(time_limit)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -28,15 +28,14 @@ clock = pygame.time.Clock()  #helper for framerate
 
 
 ######   DECLARE SURFACE IMAGE   ######
-coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
+coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 
 
 # 40x40 tiles in game   .................. can only go from (x_pos=(0-19), y_pos=(0-17)) if using bottomleft=
 coin_xy_positions = [(1,14), (6,16), (13,14), (14,4)]
 trap_xy_positions = [(1,16), (13,16), (12,5), (9, 2)]
-#####..initializing the sprites..#####
-#####............................#####
+#------------ sprite initialization ----------------------#
 coin_sprites = pygame.sprite.Group()  #creates a sprite group for coins, so duplicated coin sprites can be declared
 for x,y in coin_xy_positions:
     coin_sprite = coin.Coin(coin_surf, x, y, TILE_SIZE, coin_sprites)           #coin_sprite = coin.Coin(coin_surf, coin_x_pos, coin_y_pos, tile_size, coin_sprites)  #declare a coin, with arguments image of coin, position, and its group
@@ -59,28 +58,22 @@ def hitbox_collision(sprite_a, sprite_b):
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
-    elapsed_time += dt # add the time elapsed since the last frame in milliseconds
 
     # poll for events
     for event in pygame.event.get():    # pygame.QUIT event means the user clicked X to close your window
         if event.type == pygame.QUIT:
             running = False
-        
-        # TODO: freeze timer while paused
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
-        #in the event loop we can make events.. 
 
-    # draw the background image
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     player_sprites.update(dt) # update player movement and animation
-    #draw map
     col = mapsetup(screen, player_sprite)
     #colcheckx(col, player_sprite)
 
 
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:
-        #####..check collisions..#####
+        game_timer.update(dt)
         player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
         player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
 
@@ -90,6 +83,8 @@ while running:
                 player_sprite.kill()
         if player_coin_collisions:
             coins_collected += 1
+        if game_timer.out_of_time():
+            player_sprite.kill()
 
     #--------------DEBUGGING CODE for coin, trap, player rects and checking for collisions------------#
     for sprite in coin_sprites:
@@ -105,14 +100,12 @@ while running:
     # Rectangle around visible pixels (green)
 
     # ---------- DRAWING: always runs, so the frozen world stays visible ----------
-
     player_sprites.draw(screen) # draw player
     coin_sprites.draw(screen)  #draw the coin onto the screen
     trap_sprites.draw(screen)
-    Timer.display_timer(screen, elapsed_time, time_limit)
-
     pause_menu.draw()  #draws the pause menu if the game is paused
 
+    game_timer.display(screen)
     pygame.display.update()
 
 pygame.quit()
