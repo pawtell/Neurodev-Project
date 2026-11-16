@@ -66,7 +66,7 @@ while running:
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
 
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
-    player_sprites.update(dt) # update player movement and animation
+    # player_sprites.update(dt) # moved to the game logic section below, so it only updates when not paused
     col = mapsetup(screen, player_sprite)
     #colcheckx(col, player_sprite)
 
@@ -74,6 +74,7 @@ while running:
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:
         game_timer.update(dt)
+        player_sprites.update(dt) # update player movement and animation
         player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
         player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
 
