@@ -12,10 +12,22 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 
 # pygame setup
 pygame.init()
+<<<<<<< Updated upstream
 start_time = pygame.time.get_ticks()  #count ms right after pygame is initialized. helper for timers.
 screen_width, screen_height = 800, 720
 tile_size = 40
 screen = pygame.display.set_mode((screen_width, screen_height))
+=======
+SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
+TILE_SIZE = 40
+coins_collected = 0
+TOTAL_HEARTS = 3
+time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
+game_timer = Timer(time_limit)
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
+background = pygame.image.load(join('img', 'bg1.png')).convert()
+background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+>>>>>>> Stashed changes
 pause_menu = PauseMenu(screen)
 clock = pygame.time.Clock()
 running = True
@@ -57,6 +69,7 @@ while running:
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         #in the event loop we can make events.. 
 
+<<<<<<< Updated upstream
     # draw the background image
     screen.blit(resizeimg(bg,screen_width,screen_height),(0,0)) # draws the background image and resizes it to the screensize 
 
@@ -74,6 +87,45 @@ while running:
     
     player_sprites.update(dt) # update player movement and animation
 
+=======
+    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
+    col = mapsetup(screen, player_sprite)
+    colcheckx(col,player_sprite)
+    colchecky(col,player_sprite)
+
+
+    player_sprites.update(dt) # update player movement and animation
+
+    # ---------- GAME LOGIC: only runs when not paused ----------
+    if not pause_menu.is_paused:
+        game_timer.update(dt)
+        player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
+        player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
+
+        if player_trap_collisions and player_sprite.total_hearts>= 0:
+            player_sprite.update_health(-1)
+            if player_sprite.is_dead():
+                player_sprite.kill()
+        if player_coin_collisions:
+            coins_collected += 1
+        if game_timer.out_of_time():
+            player_sprite.kill()
+
+    #--------------DEBUGGING CODE for coin, trap, player rects and checking for collisions------------#
+    for sprite in coin_sprites:
+        pygame.draw.rect(screen, "red", sprite.rect, 1)
+
+    for sprite in trap_sprites:
+        pygame.draw.rect(screen, "red", sprite.rect, 1)
+
+    # Draw player hitbox (green)
+    pygame.draw.rect(screen, "green", player_sprite.hitbox, 1)
+    # Draw player's full rectangle in red
+    pygame.draw.rect(screen, "red", player_sprite.rect, 2)
+    # Rectangle around visible pixels (green)
+
+    # ---------- DRAWING: always runs, so the frozen world stays visible ----------
+>>>>>>> Stashed changes
     player_sprites.draw(screen) # draw player
     coin_sprites.draw(screen)  #draw the coin onto the screen
     trap_sprites.draw(screen)

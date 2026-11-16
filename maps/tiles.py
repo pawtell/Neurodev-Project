@@ -22,6 +22,7 @@ def mapsetup(screen): # todo set spawn point up here
      
 def colcheckx(collisions,player):
     for obj in collisions:
+<<<<<<< Updated upstream
          if obj.colliderect(player.hitbox):
               print("collision!")
               print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
@@ -37,10 +38,31 @@ def colcheckx(collisions,player):
                    #pass
             
          
+=======
+         if player.hitbox.colliderect(obj):
+              #print("collision!")
+              #print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
+              if player.direction.x > 0: #checks if the player was heading right
+                  player.rect.right = obj.left #sets the player hitboxes right edge to be equal to the object rect left edge
+                  player.position.x = player.hitbox.midbottom[0]#ayers position on the x scale to be equal to the player's hitbox /2 (the middle)
 
-    
+              if player.direction.x < 0: #moving left same code applies just for moving to the left
+                   player.hitbox.x = obj.right
+                   player.position.x = player.hitbox.midbottom[0]
+                   
 
+def colchecky(collisions,player): #poop
+     for obj in collisions:
+          if obj.colliderect(player.hitbox):
+               if player.velocity_y < 0: #jump
+                    player.velocity_y = 0
+                    player.hitbox.top =obj.bottom
+                    player.position.y = player.hitbox.midbottom[1]
+                   
+>>>>>>> Stashed changes
 
-    
-
-       
+               if player.velocity_y > 0: # not jumping ground collisions
+                    #player.velocity_y=0
+                    #player.hitbox.bottom = obj.top
+                    player.position.y = player.hitbox.midbottom[1]
+                    pass
