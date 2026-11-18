@@ -165,7 +165,7 @@ class Player(pygame.sprite.Sprite):
             return True
         return False
 
-    def update(self, dt):
+    def update(self, dt,collisions):
         # check which keys are pressed
         keys = pygame.key.get_pressed()
 
@@ -225,3 +225,29 @@ class Player(pygame.sprite.Sprite):
 
         # Make sure that hitbox follows players position
         self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - 10)
+
+        # player tile collisions go here 
+
+        for obj in collisions:
+             if obj.colliderect(self.hitbox):
+                #print("collision!")
+                #print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
+                if self.direction.x > 0: #checks if the player was heading a certain direction
+                     self.hitbox.right = obj.left #sets the player hitboxes right edge to be equal to the object rect left edge
+                     self.position.x = self.hitbox.midbottom[0] #sets the players position on the x scale to be equal to the player's hitbox /2 (the middle)
+                                #player.rect.centerx = player.hitbox.centerx # sets the player rect center(different from hitbox ) to equal the same position as the player hitbox
+        
+                if self.direction.x < 0: #moving left same code applies just for moving to the left
+                     self.hitbox.x = obj.right
+                     self.position.x = self.hitbox.midbottom[0] 
+                                #player.rect.centerx = player.hitbox.centerx
+
+    
+        for obj in collisions:
+            if obj.colliderect(self.hitbox):
+                if self.velocity_y > 0: #falling
+                    self.hitbox.y = obj.top
+                    self.position.y = self.hitbox.midbottom[0] 
+                if obj.colliderect(self.hitbox):
+                    if self.velocity_y < 0: #
+                        pass

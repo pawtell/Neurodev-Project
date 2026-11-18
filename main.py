@@ -4,7 +4,7 @@ from os.path import join
 from sprites import coin, enemy, platform, player , trap
 from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
-from maps.tiles import *
+from maps.mapsetup import *
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -68,14 +68,11 @@ while running:
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     # player_sprites.update(dt) # moved to the game logic section below, so it only updates when not paused
     col = mapsetup(screen, player_sprite)
-    colcheckx(col, player_sprite)
-    colchecky(col,player_sprite)
-
 
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:
         game_timer.update(dt)
-        player_sprites.update(dt) # update player movement and animation
+        player_sprites.update(dt,col) # update player movement and animation
         player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
         player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
 
