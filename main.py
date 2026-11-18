@@ -68,7 +68,8 @@ while running:
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     # player_sprites.update(dt) # moved to the game logic section below, so it only updates when not paused
     col = mapsetup(screen, player_sprite)
-    #colcheckx(col, player_sprite)
+    colcheckx(col, player_sprite)
+    colchecky(col,player_sprite)
 
 
     # ---------- GAME LOGIC: only runs when not paused ----------

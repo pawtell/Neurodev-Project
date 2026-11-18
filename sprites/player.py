@@ -25,7 +25,7 @@ class Player(pygame.sprite.Sprite):
         # Start with the first frame
         self.state = "idle"
         self.image = self.idle_frames[0]
-        self.rect = self.image.get_rect(midbottom=(80+20,17*40+10)) 
+        self.rect = self.image.get_rect(midbottom=(200+20,17*40+10)) 
 
         # Used to see dimensions of player
         # print("Visible character bounds:", self.image.get_bounding_rect())
@@ -38,7 +38,7 @@ class Player(pygame.sprite.Sprite):
         self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - 10)
 
         # stores players position for precise movement
-        self.position = pygame.Vector2(self.rect.midbottom)  
+        self.position = pygame.Vector2(self.rect.midbottom) #
 
         # Hortizontal movement
         self.direction = pygame.Vector2()

@@ -30,16 +30,22 @@ def colcheckx(collisions,player):
               #print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
               if player.direction.x > 0: #checks if the player was heading a certain direction
                   player.hitbox.right = obj.left #sets the player hitboxes right edge to be equal to the object rect left edge
-                  player.position.x = player.hitbox.centerx #sets the players position on the x scale to be equal to the player's hitbox /2 (the middle)
-                  player.rect.centerx = player.hitbox.centerx # sets the player rect center(different from hitbox ) to equal the same position as the player hitbox
+                  player.position.x = player.hitbox.midbottom[0]#sets the players position on the x scale to be equal to the player's hitbox /2 (the middle)
+                  #player.rect.centerx = player.hitbox.centerx # sets the player rect center(different from hitbox ) to equal the same position as the player hitbox
 
               if player.direction.x < 0: #moving left same code applies just for moving to the left
                    player.hitbox.x = obj.right
-                   player.position.x = player.hitbox.centerx
-                   player.rect.centerx = player.hitbox.centerx
+                   player.position.x = player.hitbox.midbottom[0]
+                   #player.rect.centerx = player.hitbox.centerx
 
 def colchecky(collisions,player):
-     pass
+    for obj in collisions:
+         if obj.colliderect(player.hitbox):
+              if player.velocity_y > 0: #falling
+                   player.hitbox.y = obj.top
+                   player.position.y = player.hitbox.midbottom[0] 
+
+                   
             
     
 
