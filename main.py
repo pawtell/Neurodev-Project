@@ -24,6 +24,7 @@ counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+map = load_map()
 pause_menu = PauseMenu(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
@@ -69,7 +70,7 @@ while running:
 
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     # player_sprites.update(dt) # moved to the game logic section below, so it only updates when not paused
-    col = mapsetup(screen, player_sprite)
+    col = draw_map(screen, map)
 
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:

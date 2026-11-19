@@ -255,9 +255,18 @@ class Player(pygame.sprite.Sprite):
         for obj in collisions:
             if obj.colliderect(self.hitbox):
                 if self.velocity_y > 0: #falling
-                    print(self.hitbox.top, " and " ,self.hitbox.midbottom)
-                    self.hitbox.y = obj.top
-                    self.position.y = self.hitbox.midbottom[0] 
+                    #print(self.hitbox.top, " and " ,self.hitbox.midbottom)
+                    self.hitbox.bottom = obj.top
+                    self.position.y = self.hitbox.bottom + 10
+                    self.velocity_y = 0
+                    self.on_ground = True
                 if obj.colliderect(self.hitbox):
                     if self.velocity_y < 0: #
-                        pass
+                        # Place the top of the hitbox below the tile
+                        self.hitbox.top = obj.bottom
+
+                        # Update the player's actual Y position
+                        self.position.y = self.hitbox.bottom + 10
+
+                        # Stop moving upward
+                        self.velocity_y = 0
