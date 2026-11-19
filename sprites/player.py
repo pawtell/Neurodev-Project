@@ -246,6 +246,7 @@ class Player(pygame.sprite.Sprite):
         for obj in collisions:
             if obj.colliderect(self.hitbox):
                 if self.velocity_y > 0: #falling
+                    print(self.hitbox.top, " and " ,self.hitbox.midbottom)
                     self.hitbox.y = obj.top
                     self.position.y = self.hitbox.midbottom[0] 
                 if obj.colliderect(self.hitbox):

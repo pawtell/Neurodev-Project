@@ -20,6 +20,7 @@ def mapsetup(screen,player): # todo set spawn point up here
                   col = pygame.Rect(object.x,object.y,object.width,object.height) # creates a rectangle object using the object layer from tiled
                   #pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
                   collisions.append(col) #appends the created rects to the collisions list
+                 
 
     return collisions # return the list of rects
      
