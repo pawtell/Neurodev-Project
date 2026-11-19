@@ -258,7 +258,6 @@ class Player(pygame.sprite.Sprite):
                     #print(self.hitbox.top, " and " ,self.hitbox.midbottom)
                     self.hitbox.bottom = obj.top
                     self.position.y = self.hitbox.bottom + 10
-                    self.velocity_y = 0
                     self.on_ground = True
                 if obj.colliderect(self.hitbox):
                     if self.velocity_y < 0: #
