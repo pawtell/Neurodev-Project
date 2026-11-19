@@ -4,6 +4,7 @@ from os.path import join
 from sprites import coin, enemy, platform, player , trap
 from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
+from UI.coin_counter import CoinCounter
 from maps.mapsetup import *
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
@@ -15,10 +16,11 @@ def resizeimg(image,x,y): #small resize function to use when needed, uses pygame
 pygame.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
 TILE_SIZE = 40
-coins_collected = 0
+TOTAL_COINS = 4
 TOTAL_HEARTS = 3
 time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
 game_timer = Timer(time_limit)
+counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -81,7 +83,7 @@ while running:
             if player_sprite.is_dead():
                 player_sprite.kill()
         if player_coin_collisions:
-            coins_collected += 1
+            counter_for_coins.update(+1)
         if game_timer.out_of_time():
             player_sprite.kill()
 
@@ -104,7 +106,7 @@ while running:
     trap_sprites.draw(screen)
     player_sprite.display_health(screen)
     pause_menu.draw()  #draws the pause menu if the game is paused
-
+    counter_for_coins.display(screen, TOTAL_COINS)
     game_timer.display(screen)
     pygame.display.update()
 
