@@ -13,7 +13,11 @@ class Player(pygame.sprite.Sprite):
     def __init__(self, total_hearts, groups):
         # Initialize the parent Sprite class and add player to the group
         super().__init__(groups)
+        self.heart_surf = pygame.image.load(join('img', 'heart.png')).convert_alpha()
+        self.heart_rect = self.heart_surf.get_rect()
         self.total_hearts = total_hearts
+
+            
 
         # Load each frame into a list
         self.walk_frames = self.load_frames("WALK.png", WALK_FRAME_COUNT)
@@ -159,6 +163,11 @@ class Player(pygame.sprite.Sprite):
         self.total_hearts += heart_lost
         print(f"total lives remaining = {self.total_hearts}")
         self.position = pygame.Vector2(100, 40*17+10)
+
+    def display_health(self, screen):
+        for i in range(0, self.total_hearts): 
+                            self.heart_rect.midbottom = (460 + i * 30, 32)
+                            screen.blit(self.heart_surf, self.heart_rect)
 
     def is_dead(self):
         if self.total_hearts == 0:

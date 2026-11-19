@@ -102,6 +102,7 @@ while running:
     player_sprites.draw(screen) # draw player
     coin_sprites.draw(screen)  #draw the coin onto the screen
     trap_sprites.draw(screen)
+    player_sprite.display_health(screen)
     pause_menu.draw()  #draws the pause menu if the game is paused
 
     game_timer.display(screen)
