@@ -7,6 +7,8 @@ IDLE_FRAME_COUNT = 14
 JUMP_FRAME_COUNT = 3
 JUMP_TRANSITION_FRAME_COUNT = 3
 FALL_FRAME_COUNT = 3
+SPAWN_MIDBOTTOM = (220, 690)
+HITBOX_BOTTOM_OFFSET = 10
 
 
 class Player(pygame.sprite.Sprite):
@@ -29,37 +31,18 @@ class Player(pygame.sprite.Sprite):
         # Start with the first frame
         self.state = "idle"
         self.image = self.idle_frames[0]
-        self.rect = self.image.get_rect(midbottom=(200+20,17*40+10)) 
-
-        # Used to see dimensions of player
-        # print("Visible character bounds:", self.image.get_bounding_rect())
-
-        # Smaller collision box: 50% of image width, 80% of image height.
-        # original width = 116 => 116*0.2 = 23.2 original height = 96 => 96*0.2 = 19.2
+        self.rect = self.image.get_rect()
         self.hitbox = pygame.Rect(0, 0, 23, 36)
+        self._respawn()
 
-        # Align their bottom centers then adjust upward to under players feet
-        self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - 10)
-
-        # stores players position for precise movement
-        self.position = pygame.Vector2(self.rect.midbottom) #
-
-        # Hortizontal movement
+        # Horizontal movement
         self.direction = pygame.Vector2()
         self.speed = 300    
         self.facing_right = True
 
         # Jumping physics
-        self.velocity_y = 0
         self.gravity = 1500
         self.jump_strength = -450
-
-        # Temporary floor invinsible 
-        self.ground_y = 17*40+10  #10 pixel padding from the ground. 
-
-        # Check if player is on ground
-        self.on_ground = True
-
 
         # Animation variables
         self.frame_index = 0
@@ -159,10 +142,17 @@ class Player(pygame.sprite.Sprite):
         self.image = frame
         self.rect = self.image.get_rect(midbottom=(round(self.position.x), round(self.position.y)))
 
+    def _respawn(self):
+        self.position = pygame.Vector2(SPAWN_MIDBOTTOM)
+        self.velocity_y = 0
+        self.on_ground = True
+        self.rect.midbottom = SPAWN_MIDBOTTOM
+        self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - HITBOX_BOTTOM_OFFSET)
+
     def update_health(self, heart_lost):
         self.total_hearts += heart_lost
         print(f"total lives remaining = {self.total_hearts}")
-        self.position = pygame.Vector2(100, 40*17+10)
+        self._respawn()
 
     def display_health(self, screen):
         for i in range(0, self.total_hearts): 
@@ -174,98 +164,73 @@ class Player(pygame.sprite.Sprite):
             return True
         return False
 
-    def update(self, dt,collisions):
-        # check which keys are pressed
+    def update(self, dt, collisions):
         keys = pygame.key.get_pressed()
+        self.direction.x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])
 
-        # A moves left(-1), and D moves right(+1)
-        self.direction.x = (int(keys[pygame.K_d]) - int(keys[pygame.K_a]))
-
-        # Move player using delta time
-        self.position.x += self.direction.x * self.speed * dt
-
-
-        # Keep player inside the 800-pixel-wide screen
-        #self.position.x = max(
-        #    0, min(self.position.x, 800 - self.rect.width)
-        #)
-
-        # Determine which direction the player faces
         if self.direction.x < 0:
             self.facing_right = False
         elif self.direction.x > 0:
             self.facing_right = True
 
-        # Jump while space is being held and player is on the ground
-        if keys[pygame.K_SPACE] and self.on_ground:
+        self._move_horizontal(self.direction.x * self.speed * dt, collisions)
+
+        # Check support at the new X position before allowing a jump.
+        if (
+            keys[pygame.K_SPACE]
+            and self.on_ground
+            and self.hitbox.move(0, 1).collidelist(collisions) != -1
+        ):
             self.velocity_y = self.jump_strength
-            self.on_ground = False
-        
-        if not self.on_ground:
 
-            # gravity changes vertical velocity over time
-            self.velocity_y += self.gravity * dt
-
-            # vertical velocity changes player's Y position
-            self.position.y += self.velocity_y * dt
-
-            # check if player has hit the floor
-            if self.position.y >= self.ground_y:
-                
-                # Place player on the ground
-                self.position.y = self.ground_y
-                
-                # stop vertical movement
-                self.velocity_y = 0
-
-                # Player can now jump again
-                self.on_ground = True
-
+        self.velocity_y += self.gravity * dt
+        self._move_vertical(dt, collisions)
         self.animate(dt)
 
-        # Calculate half the current image width
-        half_width = self.rect.width / 2
+    def _move_horizontal(self, distance, collisions):
+        if distance == 0:
+            return
 
-        # Keep the image inside the screen
-        self.position.x = max(half_width, min(self.position.x, 800 - half_width))
+        previous_left = self.hitbox.left
+        previous_right = self.hitbox.right
+        self.position.x += distance
+        self.hitbox.centerx = round(self.position.x)
 
-        # Update the image rectangle after correcting position
-        self.rect.midbottom = (round(self.position.x), round(self.position.y))
+        # A wall must overlap the current height and cross the moving edge.
+        for tile in collisions:
+            if self.hitbox.bottom <= tile.top or self.hitbox.top >= tile.bottom:
+                continue
 
-        # Make sure that hitbox follows players position
-        self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - 10)
+            if distance > 0 and previous_right <= tile.left <= self.hitbox.right:
+                self.hitbox.right = tile.left
+            elif distance < 0 and self.hitbox.left <= tile.right <= previous_left:
+                self.hitbox.left = tile.right
+            else:
+                continue
 
-        # player tile collisions go here 
+            self.position.x = self.hitbox.centerx
 
-        for obj in collisions:
-             if obj.colliderect(self.hitbox):
-                #print("collision!")
-                #print(player.hitbox.right, " and " ,player.hitbox.midbottom, " and ", obj.left)
-                if self.direction.x > 0: #checks if the player was heading a certain direction
-                     self.hitbox.right = obj.left #sets the player hitboxes right edge to be equal to the object rect left edge
-                     self.position.x = self.hitbox.midbottom[0] #sets the players position on the x scale to be equal to the player's hitbox /2 (the middle)
-                                #player.rect.centerx = player.hitbox.centerx # sets the player rect center(different from hitbox ) to equal the same position as the player hitbox
-        
-                if self.direction.x < 0: #moving left same code applies just for moving to the left
-                     self.hitbox.x = obj.right
-                     self.position.x = self.hitbox.midbottom[0] 
-                                #player.rect.centerx = player.hitbox.centerx
+    def _move_vertical(self, dt, collisions):
+        previous_top = self.hitbox.top
+        previous_bottom = self.hitbox.bottom
+        falling = self.velocity_y >= 0
+        self.position.y += self.velocity_y * dt
+        self.hitbox.bottom = round(self.position.y) - HITBOX_BOTTOM_OFFSET
+        self.on_ground = False
 
-    
-        for obj in collisions:
-            if obj.colliderect(self.hitbox):
-                if self.velocity_y > 0: #falling
-                    #print(self.hitbox.top, " and " ,self.hitbox.midbottom)
-                    self.hitbox.bottom = obj.top
-                    self.position.y = self.hitbox.bottom + 10
-                    self.on_ground = True
-                if obj.colliderect(self.hitbox):
-                    if self.velocity_y < 0: #
-                        # Place the top of the hitbox below the tile
-                        self.hitbox.top = obj.bottom
+        # Check crossed surfaces at the corrected X position. Exact contact
+        # with a floor counts as support, even when movement rounds to zero.
+        for tile in collisions:
+            if self.hitbox.right <= tile.left or self.hitbox.left >= tile.right:
+                continue
 
-                        # Update the player's actual Y position
-                        self.position.y = self.hitbox.bottom + 10
+            if falling and previous_bottom <= tile.top <= self.hitbox.bottom:
+                self.hitbox.bottom = tile.top
+                self.on_ground = True
+            elif not falling and self.hitbox.top <= tile.bottom <= previous_top:
+                self.hitbox.top = tile.bottom
+            else:
+                continue
 
-                        # Stop moving upward
-                        self.velocity_y = 0
+            self.position.y = self.hitbox.bottom + HITBOX_BOTTOM_OFFSET
+            self.velocity_y = 0
