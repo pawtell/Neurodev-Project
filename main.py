@@ -57,7 +57,9 @@ def hitbox_collision(sprite_a, sprite_b):
 
     return box_a.colliderect(box_b)
 
-
+def testlvl():
+    #put level data here in case of level select if we agree on that lol
+    pass
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
@@ -69,8 +71,7 @@ while running:
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
 
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
-    # player_sprites.update(dt) # moved to the game logic section below, so it only updates when not paused
-    col = draw_map(screen, map)
+    col, respawn = draw_map(screen, map)
 
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:

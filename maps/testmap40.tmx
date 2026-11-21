@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="18" tilewidth="40" tileheight="40" infinite="0" nextlayerid="4" nextobjectid="35">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="18" tilewidth="40" tileheight="40" infinite="0" nextlayerid="5" nextobjectid="40">
  <tileset firstgid="1" source="simpletilesresized.tsx"/>
+ <tileset firstgid="41" source="../../../../Desktop/SoftwareEngineering Project/simpletilesresized.tsx"/>
  <layer id="3" name="tiles" width="20" height="18">
   <data encoding="csv">
 22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,
@@ -9,13 +10,13 @@
 23,23,23,23,23,23,23,23,23,23,0,0,0,0,0,0,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,0,0,0,0,0,0,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,0,0,0,0,0,0,0,0,0,23,
+23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,57,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
+23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,57,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
-23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
-23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
-23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
+23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,57,0,0,0,23,
 23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,0,0,0,0,23,
 23,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,23,
 23,0,29,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,17,17,
@@ -36,5 +37,12 @@
   <object id="31" x="640" y="600" width="40" height="80"/>
   <object id="32" x="600" y="640" width="40" height="40"/>
   <object id="33" x="680" y="560" width="80" height="120"/>
+  <object id="35" x="600" y="480" width="40" height="40"/>
+  <object id="36" x="600" y="360" width="40" height="40"/>
+  <object id="37" x="600" y="240" width="40" height="40"/>
+  <object id="38" x="668.727" y="304.364"/>
+ </objectgroup>
+ <objectgroup id="4" name="respawn">
+  <object id="39" x="80" y="80" width="40" height="40"/>
  </objectgroup>
 </map>

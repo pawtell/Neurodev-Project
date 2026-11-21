@@ -18,12 +18,19 @@ def draw_map(screen, map): # todo set spawn point up here
                     position = (x*40, y*40) # multiplies the position of the tile by 40 (tile size) to calculate the position
                     screen.blit(image, position) #draws image using blit function and from screen data passed in,
         elif isinstance(layer,pytmx.TiledObjectGroup): # checks if the layer is an object layer
-             for object in layer: # for the objects in the object layer
-                  col = pygame.Rect(object.x, object.y, object.width, object.height) # creates a rectangle object using the object layer from tiled
-                  pygame.draw.rect(screen, (255,0,0), col) # draws the rectangle object to test if its there/ for debugging
-                  collisions.append(col) #appends the created rects to the collisions list
+            for object in layer: # for the objects in the object layer
+                if layer.name == "respawn":
+                    respawn = pygame.Rect(object.x,object.y,object.width,object.height)
+                    pygame.draw.rect(screen, (0,255,0), respawn)
+                    print(respawn.midbottom[0],respawn.midbottom[1])
+                    continue
+                col = pygame.Rect(object.x, object.y, object.width, object.height) # creates a rectangle object using the object layer from tiled
+                #pygame.draw.rect(screen, (255,0,0), col) # draws the rectangle object to test if its there/ for debugging
+                collisions.append(col) #appends the created rects to the collisions list
 
-    return collisions # return the list of rects
+    return collisions, respawn # return the list of rects
+
+
 
 
             
