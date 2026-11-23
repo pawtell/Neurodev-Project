@@ -24,7 +24,7 @@ counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
-map = load_map()
+map = load_map() #loads the map from level setup
 pause_menu = PauseMenu(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
