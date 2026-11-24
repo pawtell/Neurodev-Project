@@ -6,9 +6,9 @@ from pytmx.util_pygame import load_pygame
 #def colcheck(screen,col):
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
 
-def load_map():
-    map = load_pygame("maps/map_box.tmx")
-    return map
+def load_map(map):
+    toload = load_pygame(map)
+    return toload
 
 def draw_map(screen, map): # todo set spawn point up here
     collisions = [] # holds the created collisions
