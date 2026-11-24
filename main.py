@@ -24,7 +24,7 @@ counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
-map = load_map() #loads the map from level setup 
+#map = load_map() #loads the map from level setup 
 pause_menu = PauseMenu(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
@@ -58,7 +58,12 @@ def hitbox_collision(sprite_a, sprite_b):
     return box_a.colliderect(box_b)
 
 def testlvl():
-    #map = load_map("maps/testmap40.tmx")
+    map = load_map("maps/testmap40.tmx")
+    return map
+    pass
+
+def boxlvl():
+    #map = load_map("maps/map_box.tmx")
     #return map
     pass
 
@@ -72,6 +77,8 @@ while running:
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
 
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
+
+    map = testlvl()
     col, respawn = draw_map(screen, map)
 
     # ---------- GAME LOGIC: only runs when not paused ----------
