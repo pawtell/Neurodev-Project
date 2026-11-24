@@ -63,9 +63,12 @@ def testlvl():
     pass
 
 def boxlvl():
-    #map = load_map("maps/map_box.tmx")
-    #return map
+    map = load_map("maps/map_box.tmx")
+    return map
+    
+def lvlselect():
     pass
+
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
