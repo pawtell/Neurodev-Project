@@ -35,6 +35,7 @@ class Player(pygame.sprite.Sprite):
         self.hitbox = pygame.Rect(0, 0, 23, 36)
         self._respawn()
 
+
         # Horizontal movement
         self.direction = pygame.Vector2()
         self.speed = 300    
@@ -43,6 +44,8 @@ class Player(pygame.sprite.Sprite):
         # Jumping physics
         self.gravity = 1500
         self.jump_strength = -450
+
+        self.jump_was_down = False
 
         # Animation variables
         self.frame_index = 0
@@ -146,6 +149,8 @@ class Player(pygame.sprite.Sprite):
         self.position = pygame.Vector2(SPAWN_MIDBOTTOM)
         self.velocity_y = 0
         self.on_ground = True
+        self.wall_jump_speed = 0
+        self.wall_jump_time = 0.0
         self.rect.midbottom = SPAWN_MIDBOTTOM
         self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - HITBOX_BOTTOM_OFFSET)
 
@@ -168,24 +173,56 @@ class Player(pygame.sprite.Sprite):
         keys = pygame.key.get_pressed()
         self.direction.x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])
 
-        if self.direction.x < 0:
-            self.facing_right = False
-        elif self.direction.x > 0:
-            self.facing_right = True
+        space_down = keys[pygame.K_SPACE]
+        jump_pressed = space_down and not self.jump_was_down
+        self.jump_was_down = space_down
 
-        self._move_horizontal(self.direction.x * self.speed * dt, collisions)
+        # A wall jump briefly takes over horizontal movement.
+        pushing_off = self.wall_jump_time > 0
+        horizontal_speed = self.direction.x * self.speed
+        if pushing_off:
+            horizontal_speed = self.wall_jump_speed
+            self.wall_jump_time = max(0.0, self.wall_jump_time - dt)
 
-        # Check support at the new X position before allowing a jump.
-        if (
-            keys[pygame.K_SPACE]
-            and self.on_ground
+        if horizontal_speed != 0:
+            self.facing_right = horizontal_speed > 0
+
+        self._move_horizontal(horizontal_speed * dt, collisions)
+
+        # Check support and wall contact at the new X position.
+        grounded = (
+            self.on_ground
             and self.hitbox.move(0, 1).collidelist(collisions) != -1
-        ):
-            self.velocity_y = self.jump_strength
+        )
+        wall_side = self._wall_side(collisions)
+        can_grab_wall = not grounded and wall_side != 0 and not pushing_off
 
         self.velocity_y += self.gravity * dt
+
+        if jump_pressed and grounded:
+            self.velocity_y = self.jump_strength
+        elif jump_pressed and can_grab_wall:
+            self.velocity_y = self.jump_strength
+            self.wall_jump_speed = -wall_side * self.speed
+            self.wall_jump_time = 0.15
+        elif can_grab_wall and keys[pygame.K_w]:
+            self.velocity_y = -150  # Climb up
+        elif can_grab_wall and self.direction.x == wall_side:
+            self.velocity_y = min(self.velocity_y, 110)  # Limit falling speed
+
         self._move_vertical(dt, collisions)
+
+        if self.on_ground:
+            self.wall_jump_time = 0.0
+
         self.animate(dt)
+
+    def _wall_side(self, collisions):
+        if self.hitbox.move(-1, 0).collidelist(collisions) != -1:
+            return -1  # Wall on the left
+        if self.hitbox.move(1, 0).collidelist(collisions) != -1:
+            return 1   # Wall on the right
+        return 0
 
     def _move_horizontal(self, distance, collisions):
         if distance == 0:
