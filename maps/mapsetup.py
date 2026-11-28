@@ -7,7 +7,7 @@ from pytmx.util_pygame import load_pygame
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
 
 def load_map():
-    map = load_pygame("maps/map_box.tmx")
+    map = load_pygame("maps/testmap40.tmx")
     return map
 
 def draw_map(screen, map): # todo set spawn point up here

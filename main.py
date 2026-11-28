@@ -6,6 +6,7 @@ from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
 from UI.coin_counter import CoinCounter
 from maps.mapsetup import *
+#from UI.lvl_select import lvlSel
 
 def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
     resize = pygame.transform.scale(image,(x, y))
@@ -26,6 +27,7 @@ background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
 map = load_map() #loads the map from level setup fix???
 pause_menu = PauseMenu(screen)
+#level_sel = lvlSel(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
 
@@ -58,8 +60,10 @@ def hitbox_collision(sprite_a, sprite_b):
     return box_a.colliderect(box_b)
 
 def testlvl():
-    #put level data here in case of level select if we agree on that lol
-    pass
+    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
+    col, respawn = draw_map(screen, map)
+    return col, respawn
+    
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
@@ -70,8 +74,11 @@ while running:
             running = False
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
 
+    
     screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
-    col, respawn = draw_map(screen, map)
+    col, respawn = testlvl() #draw_map(screen, map)
+
+    #level_sel.draw()
 
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not pause_menu.is_paused:
