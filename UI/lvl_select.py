@@ -5,7 +5,8 @@ from maps import load_map
 class lvlSel:
     def __init__(self,screen):
         self.screen = screen # game window to draw on
-        self.is_paused = 'True' # start paused
+        self.state = True # state to track if drawn
+        self.is_paused = True
 
         self.overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         self.overlay.fill((0, 0, 0, 0))    # draw totally black screen

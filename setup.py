@@ -2,16 +2,24 @@ import pygame
 from os.path import join
 from UI.coin_counter import CoinCounter
 from UI.Timer import Timer
+from maps.lvldata import coin_xy_positions, trap_xy_positions
+from sprites import coin, player, trap
+from UI.pause_menu import PauseMenu
 
+pygame.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
+TILE_SIZE = 40
 TOTAL_COINS = 4
 TOTAL_HEARTS = 3
 time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
 game_timer = Timer(time_limit)
 counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pause_menu = PauseMenu(screen)
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+running = True
+clock = pygame.time.Clock()  #helper for framerate
 
 trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()

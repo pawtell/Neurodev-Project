@@ -5,8 +5,9 @@ from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
 from UI.coin_counter import CoinCounter
 from maps.mapsetup import *
-#from UI.lvl_select import lvlSel
+
 from setup import *
+
 def hitbox_collision(sprite_a, sprite_b):
     box_a = getattr(sprite_a, 'hitbox', sprite_a.rect)
     box_b = getattr(sprite_b, 'hitbox', sprite_b.rect)
