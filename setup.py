@@ -5,6 +5,7 @@ from UI.Timer import Timer
 from maps.lvldata import coin_xy_positions, trap_xy_positions
 from sprites import coin, player, trap
 from UI.pause_menu import PauseMenu
+from UI.lvl_select import lvlSel
 
 pygame.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
@@ -16,8 +17,7 @@ game_timer = Timer(time_limit)
 counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pause_menu = PauseMenu(screen)
-background = pygame.image.load(join('img', 'bg1.png')).convert()
-background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+lvl_select = lvlSel(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
 

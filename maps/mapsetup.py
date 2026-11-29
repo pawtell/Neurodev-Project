@@ -6,12 +6,13 @@ from pytmx.util_pygame import load_pygame
 #def colcheck(screen,col):
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
 
-def load_map():
-    map = load_pygame("maps/testmap40.tmx")
+def load_map(map):
+    map = load_pygame(map)
     return map
 
 def draw_map(screen, map): # todo set spawn point up here
     collisions = [] # holds the created collisions
+    respawn = None
     for layer in map.layers: # iterates through every layer on the map to place tiles
         if isinstance(layer, pytmx.TiledTileLayer): # checks if the layer is an object layer
             for x,y,image in layer.tiles(): # uses the x,y,image data from tmx file to iterate through the tile layer
