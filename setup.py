@@ -20,6 +20,9 @@ pause_menu = PauseMenu(screen)
 lvl_select = lvlSel(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
+background = pygame.image.load(join('img', 'bg1.png')).convert()
+background = pygame.transform.scale(background, (800, 720))
+screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
 
 trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()

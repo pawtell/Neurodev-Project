@@ -19,19 +19,13 @@ class lvlSel:
 
     def handle_event(self, event):
         if self.testlvl_button.is_clicked(event):
-            background = pygame.image.load(join('img', 'bg1.png')).convert()
-            background = pygame.transform.scale(background, (800, 720))
-            self.screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
             map = load_map("maps/testmap40.tmx")
-            col, respawn = draw_map(self.screen, map)
+            
             
 
-        elif self.boxlvl_button.is_clicked(event):
-            background = pygame.image.load(join('img', 'bg1.png')).convert()
-            background = pygame.transform.scale(background, (800, 720))
-            self.screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
+        elif self.boxlvl_button.is_clicked(event): 
             map = load_map("maps/map_box.tmx")
-            col, respawn = draw_map(self.screen,map)
+            
             
         else:
             return None
@@ -39,7 +33,7 @@ class lvlSel:
         
         self.is_paused = False
         self.state = not self.state
-        return col, respawn
+        return map
            
 
        
