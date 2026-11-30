@@ -7,7 +7,7 @@ class lvlSel:
     def __init__(self,screen):
         self.screen = screen # game window to draw on
         self.state = True # state to track if drawn
-        self.is_paused = True
+        self.is_paused = True 
 
         self.overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         self.overlay.fill((0, 0, 0, 255))    # draw totally black screen
@@ -18,14 +18,11 @@ class lvlSel:
 
 
     def handle_event(self, event):
-        if self.testlvl_button.is_clicked(event):
-            map = load_map("maps/testmap40.tmx")
-            
-            
+        if self.testlvl_button.is_clicked(event) and self.state == True:
+            lvl_map = load_map("maps/testmap40.tmx")
 
-        elif self.boxlvl_button.is_clicked(event): 
-            map = load_map("maps/map_box.tmx")
-            
+        elif self.boxlvl_button.is_clicked(event) and self.state == True: 
+            lvl_map = load_map("maps/map_box.tmx")
             
         else:
             return None
@@ -33,7 +30,7 @@ class lvlSel:
         
         self.is_paused = False
         self.state = not self.state
-        return map
+        return lvl_map
            
 
        

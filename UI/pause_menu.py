@@ -46,7 +46,6 @@ class PauseMenu:
     def draw(self):
         if not self.is_paused:
             return
-
         self.screen.blit(self.overlay)                          # dim the whole screen
         self.screen.blit(self.text_surface, self.text_rect)     # "Paused" on top
         self.resume_button.draw(self.screen)
