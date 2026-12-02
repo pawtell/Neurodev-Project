@@ -28,7 +28,11 @@ class PauseMenu:
         # Buttons: Resume/Quit show while paused, Pause shows in the top-left while playing
         cx, cy = screen.get_rect().center
         self.resume_button = Button("Resume", (cx, cy + 60))
-        self.quit_button = Button("Quit", (cx, cy + 125))
+        self.restart_button = Button("Restart", (cx, cy + 120))
+        self.menu_button = Button("Menu", (cx, cy + 180))
+        self.quit_button = Button("Quit", (cx, cy + 240))
+        self.go_to_menu = False  # main.py checks this and switches screens if True. Set to True when the Menu button is clicked.
+        self.restart = False  # main.py checks this and restarts the game if True. Set to True when the Restart button is clicked.
 
 
     # Called for every event in main.py's event loop.
@@ -39,6 +43,12 @@ class PauseMenu:
         elif self.is_paused:
             if self.resume_button.is_clicked(event):
                 self.is_paused = False
+            elif self.restart_button.is_clicked(event):
+                self.is_paused = False
+                self.restart = True  # main.py does the actual reset
+            elif self.menu_button.is_clicked(event):
+                self.is_paused = False 
+                self.go_to_menu = True  # main.py will switch to the main menu on the next frame
             elif self.quit_button.is_clicked(event):
                 pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down
 
@@ -49,4 +59,6 @@ class PauseMenu:
         self.screen.blit(self.overlay)                          # dim the whole screen
         self.screen.blit(self.text_surface, self.text_rect)     # "Paused" on top
         self.resume_button.draw(self.screen)
+        self.restart_button.draw(self.screen)
+        self.menu_button.draw(self.screen)
         self.quit_button.draw(self.screen)
