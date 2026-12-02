@@ -3,15 +3,11 @@ from maps.mapsetup import *
 
 from logic import gameplay
 from setup import *
-from maps.mapsetup import draw_background, draw_map
+from maps.mapsetup import draw_map
+
 
 col = None
 respawn = None
-
-
-def resizeimg(image,x,y): #small resize function to use when needed, uses pygame's transform function
-    resize = pygame.transform.scale(image,(x, y))
-    return resize
 
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
