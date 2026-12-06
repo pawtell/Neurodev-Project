@@ -17,7 +17,7 @@ def reset_player_stats():   #global to test, ok to move to its own file in the f
     counter_for_coins.coins_collected = 0
     player_sprite.is_alive = True
     player_sprite.total_hearts = 3
-    player_sprite._respawn()
+    player_sprite._respawn()  # works
 
 
 while running:
@@ -54,7 +54,7 @@ while running:
     # ---------- GAME LOGIC: only runs when not paused ----------
     if not lvl_select.state:
         
-        col, respawn = draw_map(screen, map)
+        col, respawn = draw_map(screen, map, background)
         if not pause_menu.is_paused:
             gameplay(dt,col)
         if player_sprite.is_alive == True:

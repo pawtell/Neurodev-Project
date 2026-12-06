@@ -6,19 +6,15 @@ from pytmx.util_pygame import load_pygame
 #def colcheck(screen,col):
     # pygame.draw.rect(screen,(255,0,0),col) # draws the rectangle object to test if its there/ for debugging
 
-def draw_background(screen):
-    background = pygame.image.load(join('img', 'bg1.png')).convert()
-    background = pygame.transform.scale(background, (800, 720))
-    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
 
 def load_map(map):
     map = load_pygame(map)
     return map
 
-def draw_map(screen, map): # todo set spawn point up here
+def draw_map(screen, map, background): # todo set spawn point up here
     collisions = [] # holds the created collisions
     respawn = None
-    draw_background(screen)
+    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
     for layer in map.layers: # iterates through every layer on the map to place tiles
         if isinstance(layer, pytmx.TiledTileLayer): # checks if the layer is an object layer
             for x,y,image in layer.tiles(): # uses the x,y,image data from tmx file to iterate through the tile layer
@@ -29,7 +25,7 @@ def draw_map(screen, map): # todo set spawn point up here
                 if layer.name == "respawn":
                     respawn = pygame.Rect(object.x,object.y,object.width,object.height)
                     pygame.draw.rect(screen, (0,255,0), respawn)
-                    print(respawn.midbottom[0],respawn.midbottom[1])
+                    #print(respawn.midbottom[0],respawn.midbottom[1])   X=100, Y=120
                     continue
                 col = pygame.Rect(object.x, object.y, object.width, object.height) # creates a rectangle object using the object layer from tiled
                 #pygame.draw.rect(screen, (255,0,0), col) # draws the rectangle object to test if its there/ for debugging
