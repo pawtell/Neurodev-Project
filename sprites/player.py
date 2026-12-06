@@ -18,6 +18,7 @@ class Player(pygame.sprite.Sprite):
         self.heart_surf = pygame.image.load(join('img', 'heart.png')).convert_alpha()
         self.heart_rect = self.heart_surf.get_rect()
         self.total_hearts = total_hearts
+        self.is_alive = True
 
             
 
@@ -166,10 +167,12 @@ class Player(pygame.sprite.Sprite):
 
     def is_dead(self):
         if self.total_hearts == 0:
-            return True
-        return False
+            self.is_alive = False
 
     def update(self, dt, collisions):
+        if self.is_dead():
+            self._respawn()
+            return
         keys = pygame.key.get_pressed()
         self.direction.x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])
 

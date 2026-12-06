@@ -12,6 +12,14 @@ col = None
 respawn = None
 main_menu = MainMenu(screen)
 
+def reset_player_stats():   #global to test, ok to move to its own file in the future
+    game_timer.elapsed_time = 0
+    counter_for_coins.coins_collected = 0
+    player_sprite.is_alive = True
+    player_sprite.total_hearts = 3
+    player_sprite._respawn()
+
+
 while running:
     dt = clock.tick(60) /1000  #current inverse of the frame rate, used to multiply current frame rate => 1. so movement stays consistent
     pygame.display.update()
@@ -25,6 +33,7 @@ while running:
              continue # skip the rest of the loop if we're in the main menu
         selected_map = lvl_select.handle_event(event)
         if selected_map is not None:
+            reset_player_stats()
             map = selected_map
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
@@ -34,12 +43,9 @@ while running:
             lvl_select.is_paused = True
             col = None
         if pause_menu.restart:
+            reset_player_stats()
             pause_menu.restart = False
-            game_timer.elapsed_time = 0
-            player_sprite.total_hearts = 3
-            # to do: spawn player even when hearts run out
-            player_sprite._respawn()
-
+            
   
     if main_menu.active:
         main_menu.draw()
@@ -51,7 +57,8 @@ while running:
         col, respawn = draw_map(screen, map)
         if not pause_menu.is_paused:
             gameplay(dt,col)
-        player_sprites.draw(screen) # draw player
+        if player_sprite.is_alive == True:
+            player_sprites.draw(screen) # draw player
         coin_sprites.draw(screen)  #draw the coin onto the screen
         trap_sprites.draw(screen)
         player_sprite.display_health(screen)
