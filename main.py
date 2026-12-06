@@ -15,7 +15,7 @@ respawn = None
 selected_map = None
 total_level_coins = 0
 level_complete = False
-main_menu = MainMenu(screen)
+main_menu = MainMenu(screen, background)
 win_screen = WinScreen(screen)
 
 

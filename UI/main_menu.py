@@ -1,21 +1,22 @@
 import pygame
+from os.path import join
 from UI.button import Button
 
 # Main menu: tracks whether the menu is open,
-# and draws a black screen with the title and Start/Quit buttons.
+# and draws the cave background with the title and Start/Quit buttons.
 class MainMenu:
-    def __init__(self, screen):
+    def __init__(self, screen, background):
         self.screen = screen        # the game window to draw onto
         self.active = True          # game starts on the main menu
+        self.background = background
 
-        # Screen-sized surface, filled solid black (alpha 255)
-        # so nothing behind the menu shows through
+        # Darken the cave so the title and buttons are easy to read.
         self.overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-        self.overlay.fill((0, 0, 0, 255))  # Solid black overlay
+        self.overlay.fill((4, 13, 24, 112))
 
-        # Render the title once with pygame's built-in font (None), size 72, white.
-        self.font = pygame.font.Font(None, 72)
-        self.text_surface = self.font.render("Neurodev's Game", True, (255, 255, 255))
+        # Render the title once using the same Silkscreen font as the HUD.
+        self.font = pygame.font.Font(join('fonts', 'Silkscreen-Regular.ttf'), 56)
+        self.text_surface = self.font.render("Neurodev's Game", False, (255, 244, 215))
 
         # Position the title above the screen's center
         cx, cy = screen.get_rect().center
@@ -40,7 +41,8 @@ class MainMenu:
     def draw(self):
         if not self.active:
             return
-        self.screen.blit(self.overlay)                          # black out the whole screen
+        self.screen.blit(self.background, (0, 0))
+        self.screen.blit(self.overlay, (0, 0))
         self.screen.blit(self.text_surface, self.text_rect)     # title on top
         self.start_button.draw(self.screen)
         self.quit_button.draw(self.screen)

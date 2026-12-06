@@ -18,11 +18,11 @@ game_timer = Timer(time_limit)
 counter_for_coins = CoinCounter(coins_collected=0)
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pause_menu = PauseMenu(screen)
-lvl_select = lvlSel(screen)
 running = True
 clock = pygame.time.Clock()  #helper for framerate
 background = pygame.image.load(join('img', 'bg1.png')).convert()
 background = pygame.transform.scale(background, (800, 720))
+lvl_select = lvlSel(screen, background)
 trap_surf = pygame.image.load(join('img', 'trap.png')).convert_alpha()
 coin_surf = pygame.image.load(join('img', 'coin.png')).convert_alpha()
 
