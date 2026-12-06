@@ -10,5 +10,4 @@ class Coin(pygame.sprite.Sprite):
             width=24,
             height=24,
             bottomleft = (x_pos*tile_size+8, (y_pos+1)*tile_size-6))
-    def update(self):  # we could pass "dt" == "delta time" to set timers and stuff as an argument
-        pass
+        self.is_collected = False

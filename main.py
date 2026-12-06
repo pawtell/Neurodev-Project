@@ -6,11 +6,36 @@ from setup import *
 from maps.mapsetup import draw_map
 from UI.main_menu import MainMenu
 from sprites.player import Player
+import random
 
 
 col = None
 respawn = None
+selected_map = None
 main_menu = MainMenu(screen)
+
+
+def load_coins():
+    available_XY_coin_positions = possible_XY_coin_positions.copy()
+    coin_sprites.empty()
+    for i in range(TOTAL_COINS):
+        if not available_XY_coin_positions:
+            break
+        x, y = random.choice(available_XY_coin_positions)
+        coin_sprite = coin.Coin(coin_surf, x, y, 40, coin_sprites)
+        available_XY_coin_positions.remove((x, y))
+
+def load_traps():
+    available_XY_trap_positions = possible_XY_trap_positions.copy()
+    trap_sprites.empty()
+    for i in range(TOTAL_TRAPS):
+        if not available_XY_trap_positions:
+            break
+        x, y = random.choice(available_XY_trap_positions)
+        trap_sprite = trap.Trap(trap_surf, x, y, 40, trap_sprites)
+        available_XY_trap_positions.remove((x,y))
+    print("Number of traps:", len(trap_sprites))
+
 
 def reset_player_stats():   #global to test, ok to move to its own file in the future
     game_timer.elapsed_time = 0
@@ -31,10 +56,13 @@ while running:
         if main_menu.active:
              main_menu.handle_event(event)
              continue # skip the rest of the loop if we're in the main menu
-        selected_map = lvl_select.handle_event(event)
-        if selected_map is not None:
+        new_map = lvl_select.handle_event(event)
+        if new_map is not None:
+            selected_map = new_map
             reset_player_stats()
-            map = selected_map
+            col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
+            load_coins()
+            load_traps()
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
             pause_menu.go_to_menu = False
@@ -43,7 +71,11 @@ while running:
             lvl_select.is_paused = True
             col = None
         if pause_menu.restart:
-            reset_player_stats()
+            if selected_map is not None:
+                reset_player_stats()
+                col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
+                load_coins()
+                load_traps()
             pause_menu.restart = False
             
   
@@ -52,16 +84,15 @@ while running:
     elif col is None:
             lvl_select.draw(screen)
     # ---------- GAME LOGIC: only runs when not paused ----------
-    if not lvl_select.state:
-        
-        col, respawn = draw_map(screen, map, background)
+    if selected_map is not None and not main_menu.active and not lvl_select.state:
+        draw_map(screen, selected_map, background)
         if not pause_menu.is_paused:
             gameplay(dt,col)
         if player_sprite.is_alive == True:
             player_sprites.draw(screen) # draw player
+        player_sprite.display_health(screen)
         coin_sprites.draw(screen)  #draw the coin onto the screen
         trap_sprites.draw(screen)
-        player_sprite.display_health(screen)
         counter_for_coins.display(screen, TOTAL_COINS)
         game_timer.display(screen)
         pause_menu.draw()  # draw the pause overlay if paused
