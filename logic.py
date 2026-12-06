@@ -23,6 +23,6 @@ def gameplay(dt, col):
     if player_trap_collisions and player_sprite.total_hearts>= 0:
             player_sprite.update_health(-1)
     if player_coin_collisions:
-            counter_for_coins.update(+1)
+            counter_for_coins.update(len(player_coin_collisions))
     if game_timer.out_of_time():
             player_sprite.kill()

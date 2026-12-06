@@ -5,6 +5,7 @@ from logic import gameplay
 from setup import *
 from maps.mapsetup import draw_map
 from UI.main_menu import MainMenu
+from UI.win_screen import WinScreen
 from sprites.player import Player
 import random
 
@@ -12,7 +13,10 @@ import random
 col = None
 respawn = None
 selected_map = None
+total_level_coins = 0
+level_complete = False
 main_menu = MainMenu(screen)
+win_screen = WinScreen(screen)
 
 
 def load_coins():
@@ -24,6 +28,7 @@ def load_coins():
         x, y = random.choice(available_XY_coin_positions)
         coin_sprite = coin.Coin(coin_surf, x, y, 40, coin_sprites)
         available_XY_coin_positions.remove((x, y))
+    return len(coin_sprites)
 
 def load_traps():
     available_XY_trap_positions = possible_XY_trap_positions.copy()
@@ -61,7 +66,8 @@ while running:
             selected_map = new_map
             reset_player_stats()
             col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
-            load_coins()
+            total_level_coins = load_coins()
+            level_complete = False
             load_traps()
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
@@ -74,7 +80,8 @@ while running:
             if selected_map is not None:
                 reset_player_stats()
                 col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
-                load_coins()
+                total_level_coins = load_coins()
+                level_complete = False
                 load_traps()
             pause_menu.restart = False
             
@@ -86,15 +93,24 @@ while running:
     # ---------- GAME LOGIC: only runs when not paused ----------
     if selected_map is not None and not main_menu.active and not lvl_select.state:
         draw_map(screen, selected_map, background)
-        if not pause_menu.is_paused:
+        if not pause_menu.is_paused and not level_complete:
             gameplay(dt,col)
+            # Finish the level only if the player is still alive after the pickup.
+            level_complete = (
+                total_level_coins > 0
+                and counter_for_coins.coins_collected == total_level_coins
+                and player_sprite.alive()
+                and player_sprite.total_hearts > 0
+            )
         if player_sprite.is_alive == True:
             player_sprites.draw(screen) # draw player
         player_sprite.display_health(screen)
         coin_sprites.draw(screen)  #draw the coin onto the screen
         trap_sprites.draw(screen)
-        counter_for_coins.display(screen, TOTAL_COINS)
+        counter_for_coins.display(screen, total_level_coins)
         game_timer.display(screen)
+        if level_complete and not pause_menu.is_paused:
+            win_screen.draw()
         pause_menu.draw()  # draw the pause overlay if paused
 
     
