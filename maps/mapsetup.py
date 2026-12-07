@@ -18,38 +18,24 @@ def draw_map(screen, map, background):
                 position = (x * 40, y * 40)
                 screen.blit(image, position)
 
-def initialize_map(screen, map, background): # todo set spawn point up here
+def initialize_map(level_map):
     collisions = [] # holds the created collisions
-    possible_Coin_XY_positions = []     #ERASING PREVIOUS SAVED POSITIONS< SETS NEW ONE BASED ON LEVEL SELECTED
-    possible_Trap_XY_positions = []
-    respawn = None
-    respawn_XY_point = None
-    screen.blit(background,(0,0)) # draws the background image and resizes it to the screensize 
+    coin_positions = []
+    trap_positions = []
+    spawn_point = None
 
-    for layer in map.layers: # iterates through every layer on the map to place tiles
-        if isinstance(layer, pytmx.TiledTileLayer): # checks if the layer is an object layer
-            for y in range(layer.height):
-                 for x in range(layer.width):
-                    tile_id = layer.data[y][x]
-                    if tile_id == 0:
-                        possible_Coin_XY_positions.append((x,y))
-                        if y > 0:
-                            above_tile = layer.data[y-1][x]
-                            if above_tile == 0:
-                                print("Trap position:", x, y-1)
-                                possible_Trap_XY_positions.append((x,y-1))
-            for x,y,image in layer.tiles(): # uses the x,y,image data from tmx file to iterate through the tile layer
-                position = (x*40, y*40) # multiplies the position of the tile by 40 (tile size) to calculate the position
-                screen.blit(image, position) #draws image using blit function and from screen data passed in,
+    for layer in level_map.layers:
+        if not isinstance(layer, pytmx.TiledObjectGroup):
+            continue
+        for obj in layer:
+            marker = pygame.Rect(obj.x, obj.y, obj.width, obj.height)
+            if layer.name == "respawn":
+                spawn_point = marker.midbottom
+            elif layer.name == "coins":
+                coin_positions.append(marker.topleft)
+            elif layer.name == "traps":
+                trap_positions.append(marker.bottomleft)
+            elif layer.name == "collisions":
+                collisions.append(marker)
 
-        elif isinstance(layer,pytmx.TiledObjectGroup): # checks if the layer is an object layer
-            for object in layer: # for the objects in the object layer
-                if layer.name == "respawn":
-                    respawn = pygame.Rect(object.x,object.y,object.width,object.height)
-                    respawn_XY_point = respawn.midbottom
-                    continue
-                col = pygame.Rect(object.x, object.y, object.width, object.height) # creates a rectangle object using the object layer from tiled
-                #pygame.draw.rect(screen, (255,0,0), col) # draws the rectangle object to test if its there/ for debugging
-                collisions.append(col) #appends the created rects to the collisions list
-
-    return collisions, respawn, possible_Coin_XY_positions, possible_Trap_XY_positions, respawn_XY_point # return the list of rects
+    return collisions, coin_positions, trap_positions, spawn_point

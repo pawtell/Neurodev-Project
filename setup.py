@@ -10,8 +10,6 @@ from UI.lvl_select import lvlSel
 pygame.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 800, 720
 TILE_SIZE = 40
-TOTAL_COINS = 4
-TOTAL_TRAPS = 4
 TOTAL_HEARTS = 3
 time_limit = 20 #when we add more levels, we can update the time limit to less or more. 
 game_timer = Timer(time_limit)

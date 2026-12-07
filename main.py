@@ -1,18 +1,13 @@
 # Example file showing a basic pygame "game loop"
-from maps.mapsetup import *
-
 from logic import gameplay
 from setup import *
-from maps.mapsetup import draw_map
+from maps.mapsetup import draw_map, initialize_map
 from UI.main_menu import MainMenu
 from UI.win_screen import WinScreen
-from sprites.player import Player
-import random
+from sprites.player import SPAWN_MIDBOTTOM
 
 
 col = None
-respawn = None
-respawn_point = []
 selected_map = None
 total_level_coins = 0
 level_complete = False
@@ -20,34 +15,28 @@ main_menu = MainMenu(screen, background)
 win_screen = WinScreen(screen)
 
 
-def load_coins():
-    available_XY_coin_positions = possible_XY_coin_positions.copy()
-    coin_sprites.empty()
-    for i in range(TOTAL_COINS):
-        if not available_XY_coin_positions:
-            break
-        x, y = random.choice(available_XY_coin_positions)
-        coin_sprite = coin.Coin(coin_surf, x, y, 40, coin_sprites)
-        available_XY_coin_positions.remove((x, y))
-    return len(coin_sprites)
-
-def load_traps():
-    available_XY_trap_positions = possible_XY_trap_positions.copy()
-    trap_sprites.empty()
-    for i in range(TOTAL_TRAPS):
-        if not available_XY_trap_positions:
-            break
-        x, y = random.choice(available_XY_trap_positions)
-        trap_sprite = trap.Trap(trap_surf, x, y, 40, trap_sprites)
-        available_XY_trap_positions.remove((x,y))
-    print("Number of traps:", len(trap_sprites))
-
-
 def reset_player_stats():   #global to test, ok to move to its own file in the future
     game_timer.elapsed_time = 0
     counter_for_coins.coins_collected = 0
     player_sprite.is_alive = True
-    player_sprite.total_hearts = 3
+    player_sprite.total_hearts = TOTAL_HEARTS
+    player_sprites.add(player_sprite)
+
+
+def start_level(level_map):
+    collisions, coin_positions, trap_positions, spawn_point = initialize_map(level_map)
+    reset_player_stats()
+    player_sprite._respawn(spawn_point if spawn_point is not None else SPAWN_MIDBOTTOM)
+
+    coin_sprites.empty()
+    for position in coin_positions:
+        coin.Coin(coin_surf, position, coin_sprites)
+
+    trap_sprites.empty()
+    for position in trap_positions:
+        trap.Trap(trap_surf, position, trap_sprites)
+
+    return collisions, len(coin_sprites)
 
 
 while running:
@@ -64,13 +53,8 @@ while running:
         new_map = lvl_select.handle_event(event)
         if new_map is not None:
             selected_map = new_map
-            reset_player_stats()
-            col, respawn, possible_XY_coin_positions, possible_XY_trap_positions, respawn_point = initialize_map(screen, selected_map, background)
-            print(f"RESPAWN POINT POSITION ???????????? {respawn_point}")
-            player_sprite._respawn(respawn_point)
-            total_level_coins = load_coins()
+            col, total_level_coins = start_level(selected_map)
             level_complete = False
-            load_traps()
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
             pause_menu.go_to_menu = False
@@ -80,12 +64,8 @@ while running:
             col = None
         if pause_menu.restart:
             if selected_map is not None:
-                reset_player_stats()
-                col, respawn, possible_XY_coin_positions, possible_XY_trap_positions, respawn_point = initialize_map(screen, selected_map, background)
-                player_sprite._respawn(respawn_point)
-                total_level_coins = load_coins()
+                col, total_level_coins = start_level(selected_map)
                 level_complete = False
-                load_traps()
             pause_menu.restart = False
             
   

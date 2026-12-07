@@ -149,7 +149,7 @@ class Player(pygame.sprite.Sprite):
 
     def _respawn(self, respawn_point):
         self.spawn_point = pygame.Vector2(respawn_point)
-        self.position = self.spawn_point
+        self.position = self.spawn_point.copy()
         self.velocity_y = 0
         self.on_ground = True
         self.wall_jump_speed = 0
@@ -158,8 +158,12 @@ class Player(pygame.sprite.Sprite):
         self.hitbox.midbottom = (self.rect.centerx, self.rect.bottom - HITBOX_BOTTOM_OFFSET)
 
     def update_health(self, heart_lost):
-        self.total_hearts += heart_lost
+        self.total_hearts = max(0, self.total_hearts + heart_lost)
         print(f"total lives remaining = {self.total_hearts}")
+        if self.total_hearts == 0:
+            self.die()
+            return
+
         self._respawn(self.spawn_point)
 
     def display_health(self, screen):
@@ -168,12 +172,14 @@ class Player(pygame.sprite.Sprite):
                             screen.blit(self.heart_surf, self.heart_rect)
 
     def is_dead(self):
-        if self.total_hearts == 0:
-            self.is_alive = False
+        return not self.is_alive
+
+    def die(self):
+        self.is_alive = False
+        self.kill()
 
     def update(self, dt, collisions):
         if self.is_dead():
-            self._respawn(self.spawn_point)
             return
         keys = pygame.key.get_pressed()
         self.direction.x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])

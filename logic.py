@@ -15,14 +15,19 @@ def hitbox_collision(sprite_a, sprite_b):
     return box_a.colliderect(box_b)
 
 def gameplay(dt, col):
+    if player_sprite.is_dead():
+        return
+
     game_timer.update(dt)
+    if game_timer.out_of_time():
+        player_sprite.die()
+        return
+
     player_sprites.update(dt,col) # update player movement and animation
     player_coin_collisions = pygame.sprite.spritecollide(player_sprite, coin_sprites, True, collided=hitbox_collision)
     player_trap_collisions = pygame.sprite.spritecollide(player_sprite, trap_sprites, False, collided=hitbox_collision)
     
-    if player_trap_collisions and player_sprite.total_hearts>= 0:
+    if player_trap_collisions:
             player_sprite.update_health(-1)
     if player_coin_collisions:
             counter_for_coins.update(len(player_coin_collisions))
-    if game_timer.out_of_time():
-            player_sprite.kill()
