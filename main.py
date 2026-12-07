@@ -12,6 +12,7 @@ import random
 
 col = None
 respawn = None
+respawn_point = []
 selected_map = None
 total_level_coins = 0
 level_complete = False
@@ -47,7 +48,6 @@ def reset_player_stats():   #global to test, ok to move to its own file in the f
     counter_for_coins.coins_collected = 0
     player_sprite.is_alive = True
     player_sprite.total_hearts = 3
-    player_sprite._respawn()  # works
 
 
 while running:
@@ -65,7 +65,9 @@ while running:
         if new_map is not None:
             selected_map = new_map
             reset_player_stats()
-            col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
+            col, respawn, possible_XY_coin_positions, possible_XY_trap_positions, respawn_point = initialize_map(screen, selected_map, background)
+            print(f"RESPAWN POINT POSITION ???????????? {respawn_point}")
+            player_sprite._respawn(respawn_point)
             total_level_coins = load_coins()
             level_complete = False
             load_traps()
@@ -79,7 +81,8 @@ while running:
         if pause_menu.restart:
             if selected_map is not None:
                 reset_player_stats()
-                col, respawn, possible_XY_coin_positions, possible_XY_trap_positions = initialize_map(screen, selected_map, background)
+                col, respawn, possible_XY_coin_positions, possible_XY_trap_positions, respawn_point = initialize_map(screen, selected_map, background)
+                player_sprite._respawn(respawn_point)
                 total_level_coins = load_coins()
                 level_complete = False
                 load_traps()
