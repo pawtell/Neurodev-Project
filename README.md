@@ -32,45 +32,45 @@ To beat the game:
 
 Project Structure: 
 
+```text
 NueroDev-Project/
 │
 ├── setup.py
 ├── main.py
-├── setup.py
 │
 ├── maps/
 │   ├── mapsetup.py
-│   └── testmap40.tmx
-│   └── map_box.tmx
-│   └── lvldata.py
+│   ├── testmap40.tmx
+│   ├── map_box.tmx
+│   ├── lvldata.py
 │   └── simpletilesresized.tsx
 │
 ├── sprites/
-│   └── coin.py
-│   └── player.py
+│   ├── coin.py
+│   ├── player.py
 │   └── trap.py
 │
 ├── UI/
-│   └── button.py
-│   └── coin_counter.py
-│   └── lvl_select.py
-│   └── main_menu.py
-│   └── pause_menu.py
-│   └── Timer.py
-│   └── tryagain.py
+│   ├── button.py
+│   ├── coin_counter.py
+│   ├── lvl_select.py
+│   ├── main_menu.py
+│   ├── pause_menu.py
+│   ├── Timer.py
+│   ├── tryagain.py
 │   └── win_screen.py
 │
 ├── img/
-│   └── coin.png
-│   └── heart.png
-│   └── trap.png
-│   └── bg1.png
+│   ├── coin.png
+│   ├── heart.png
+│   ├── trap.png
+│   ├── bg1.png
 │   └── player/
-│       └── IDLE.png
-│       └── DEATH.png
-│       └── JUMP-FALL.png
-│       └── JUMP-TRANSITION.png
-│       └── WALK.png
+│       ├── IDLE.png
+│       ├── DEATH.png
+│       ├── JUMP-FALL.png
+│       ├── JUMP-TRANSITION.png
+│       ├── WALK.png
 │       └── RUN.png
 │
 ├── fonts/
@@ -79,7 +79,7 @@ NueroDev-Project/
 ├── .venv/
 │
 └── README.md
-
+```
 features / implementations:
 
 - player movement
