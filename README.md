@@ -34,7 +34,10 @@ open terminal, install dependencies.
     "A" key - move left
 
 ## To beat the game: 
-    navigate the map with player, collect all 4 coins before the countdown reaches zero. A limit of 3 lives is set. A life (heart) is lost when player touches a trap. If player touches trap and loses heart, the player will respawn to spawn point but the countdown continues and doesnt stop until reaching zero or level beat.
+    navigate the map with player, collect all 4 coins before the countdown reaches zero.
+    A limit of 3 lives is set. A life (heart) is lost when player touches a trap. 
+    If player touches trap and loses heart, the player will respawn to spawn point 
+    but the countdown continues and doesnt stop until reaching zero or level beat.
 
 ## Project Structure: 
 
