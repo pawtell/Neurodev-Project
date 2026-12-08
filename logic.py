@@ -1,6 +1,6 @@
 import pygame
 from os.path import join
-from sprites import coin, enemy, platform, player , trap
+from sprites import coin, player , trap
 from UI.Timer import Timer
 from UI.pause_menu import PauseMenu
 from UI.coin_counter import CoinCounter
