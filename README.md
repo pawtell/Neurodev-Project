@@ -3,6 +3,13 @@ Software Engineering Project repo
 
 2D platformer game, developed using python version 3.14 or higher, pygame-ce, Tiled, PyTMX, VS-CODE, Github
 
+Game screenshots: 
+![Main Menu Screen](screenshots/mainmenu_ss.png)
+![Level Select Screen](screenshots/lvlselect_ss.png)
+![Map: Box Level](screenshots/boxmap_ss.png)
+![Map: Test Level](screenshots/testmap_ss.png)
+![Pause Screen](screenshots/pausemenu_ss.png)
+
 how to install, and play game: 
 
 download python 3.14 or later.
@@ -105,13 +112,13 @@ features / implementations:
 - User Interface
     - mouse click detection
     - "esc" key detection
-    - main menu
+    - Main Menu screen
         - "Start" button
         - "Quit" button
-    - map selection menu
+    - Map selection screen
         - "Test Level" button
         - "Box Level" button
-    - pause menu
+    - Pause screen
         - "Resume" button
         - "Restart" button
         - "Menu" button
