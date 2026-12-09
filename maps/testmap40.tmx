@@ -54,5 +54,7 @@
   <object id="45" name="Middle platform" x="528" y="210" width="24" height="24"/>
   <object id="46" name="Right landing ledge" x="688" y="530" width="24" height="24"/>
   <object id="47" name="Lower tunnel" x="248" y="650" width="24" height="24"/>
+  <object id="48" name="Middle drop top" x="608" y="290" width="24" height="24"/>
+  <object id="49" name="Middle drop bottom" x="608" y="410" width="24" height="24"/>
  </objectgroup>
 </map>
