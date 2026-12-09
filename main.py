@@ -1,5 +1,6 @@
 # Example file showing a basic pygame "game loop"
 from logic import gameplay
+import game_settings
 from setup import *
 from maps.mapsetup import draw_map, initialize_map
 from UI.menu_manager import MenuManager
@@ -11,15 +12,17 @@ col = None
 selected_map = None
 total_level_coins = 0
 level_complete = False
-menus = MenuManager(screen, background)
+menus = MenuManager(screen, background, pause_menu)
 win_screen = WinScreen(screen)
 
 
 def reset_player_stats():   #global to test, ok to move to its own file in the future
+    difficulty = game_settings.difficulty
     game_timer.elapsed_time = 0
+    game_timer.time_limit = time_limit + game_settings.EXTRA_TIME[difficulty] # adjust time limit based on difficulty
     counter_for_coins.coins_collected = 0
     player_sprite.is_alive = True
-    player_sprite.total_hearts = TOTAL_HEARTS
+    player_sprite.total_hearts = game_settings.HEARTS[difficulty] # adjust hearts based on difficulty
     player_sprites.add(player_sprite)
 
 
@@ -60,22 +63,25 @@ while running:
             menus.show_main_menu()
         if col is not None:
             pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
-        if pause_menu.go_to_menu:
-            pause_menu.go_to_menu = False
-            menus.show_main_menu()
-            lvl_select.state = True
-            lvl_select.is_paused = True
-            col = None
-        #if pause_menu.open_settings:
-        #    pause_menu.open_settings = False
-        #    menus.show_pause_settings()
-        if pause_menu.restart:
-            if selected_map is not None:
-                col, total_level_coins = start_level(selected_map)
-                level_complete = False
-            pause_menu.restart = False
             
   
+    # Handled once per frame, after all events, so a click on the pause
+    # menu or the death screen is acted on before anything is drawn.
+    if pause_menu.go_to_menu:
+        pause_menu.go_to_menu = False
+        menus.show_main_menu()
+        lvl_select.state = True
+        lvl_select.is_paused = True
+        col = None
+    #if pause_menu.open_settings:
+    #    pause_menu.open_settings = False
+    #    menus.show_pause_settings()
+    if pause_menu.restart:
+        if selected_map is not None:
+            col, total_level_coins = start_level(selected_map)
+            level_complete = False
+        pause_menu.restart = False
+
     if menus.is_active():
         menus.draw()
     elif col is None:
@@ -102,6 +108,8 @@ while running:
         if level_complete and not pause_menu.is_paused:
             win_screen.draw()
         pause_menu.draw()  # draw the pause overlay if paused
+        if player_sprite.is_dead():
+            menus.show_death_screen()   # the menus take over from the next frame
 
     
 

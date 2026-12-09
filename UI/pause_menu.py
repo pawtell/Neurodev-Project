@@ -1,91 +1,150 @@
 import pygame
+import game_settings
 from os.path import join
 from UI.button import Button
-from UI.main_settings import MainSettings
+from UI.card import Card
+from UI.settings import MainSettings
 
-# Pause screen: tracks paused/unpaused, listens for ESC,
-# and draws a dim overlay with "Paused" text when paused.
+# Pause screen for a running level. ESC pauses and unpauses. While
+# paused it dims the level, shows a card with five buttons, and plays
+# the elevator music.
+# main.py reads three things from here every frame: is_paused (stops
+# gameplay), restart and go_to_menu. It sets the last two back to
+# False after acting on them.
 class PauseMenu:
     def __init__(self, screen):
         self.screen = screen        # the game window to draw onto
-        self.is_paused = False      # game starts unpaused
+        self.is_paused = False
 
-        # Screen-sized surface with per-pixel transparency (SRCALPHA),
-        # filled black at alpha 128 (~50%) so the game shows through dimmed
+        # Screen-sized see-through layer (SRCALPHA), filled black at
+        # alpha 128 (about 50%), so the frozen level shows through dim.
         self.overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-        self.overlay.fill((0, 0, 0, 128))  # Semi-transparent black overlay
+        self.overlay.fill((0, 0, 0, 128))
         
-        # Render "Paused" once using the same Silkscreen font as the HUD.
+        # Render "Paused" once, in the same Silkscreen font as the HUD.
         self.font = pygame.font.Font(join('fonts', 'Silkscreen-Regular.ttf'), 56)
         self.text_surface = self.font.render("Paused", False, (255, 244, 215))
-        
 
-        # Position the text so its center matches the screen's center
+        # There is no layout manager, so every position is an offset
+        # from the screen center (cx, cy) = (400, 360). The card is
+        # centered, with the title near its top.
         cx, cy = screen.get_rect().center
-        self.text_rect = self.text_surface.get_rect(center=(cx, cy - 60))
+        card_rect = pygame.Rect(0, 0, 380, 460)
+        card_rect.center = (cx, cy)
+        self.card = Card(card_rect)
+        self.text_rect = self.text_surface.get_rect(center=(cx, cy - 170))
 
-        
+        # Buttons: one column, 60px apart, all the default size.
+        self.resume_button = Button("Resume", (cx, cy - 55))
+        self.restart_button = Button("Restart", (cx, cy + 5))
+        self.settings_button = Button("Settings", (cx, cy + 65))
+        self.menu_button = Button("Menu", (cx, cy + 125))
+        self.quit_button = Button("Quit", (cx, cy + 185))
 
-        # Buttons: Resume/Quit show while paused, Pause shows in the top-left while playing
-        cx, cy = screen.get_rect().center
-        self.resume_button = Button("Resume", (cx, cy + 60))
-        self.restart_button = Button("Restart", (cx, cy + 120))
-        self.settings_button = Button("Settings", (cx, cy + 180))
-        self.menu_button = Button("Menu", (cx, cy + 240))
-        self.quit_button = Button("Quit", (cx, cy + 300))
-        self.go_to_menu = False  # main.py checks this and switches screens if True. Set to True when the Menu button is clicked.
-        self.restart = False  # main.py checks this and restarts the game if True. Set to True when the Restart button is clicked.
-        self.showing_settings = False  # True when the pause settings screen is open. While True, only the settings screen gets events.
-        self.settings = MainSettings(screen, None)  # pause settings screen. Pass None for background so the frozen game shows through instead of the cave.
-        pygame.mixer.music.load(join('sfx', 'elevator.mp3'))  # load the pause music
+        # Flags for main.py: go back to the main menu, or restart the
+        # level (from the Restart button or a difficulty change).
+        self.go_to_menu = False
+        self.restart = False
 
-    # Pauses the game and starts the pause music.
+        # True while settings is open on top of the pause menu. Only
+        # settings gets events then, so ESC is ignored until Back.
+        self.showing_settings = False
+
+        # The difficulty when settings was opened. Comparing it on Back
+        # tells us whether the level has to restart.
+        self.difficulty_before = game_settings.difficulty
+
+        # None as the background makes settings draw a card over the
+        # frozen level instead of the cave.
+        self.settings = MainSettings(screen, None)
+
+        # Loaded once, here. MenuManager also plays this same track
+        # while the main-menu settings screen is open.
+        pygame.mixer.music.load(join('sfx', 'elevator.mp3'))
+
+    # Pauses the game and loops the pause music (-1 = repeat forever).
     def pause(self):
         self.is_paused = True
-        pygame.mixer.music.play(-1)  # loop the pause music indefinitely
+        pygame.mixer.music.play(-1)
 
     # Unpauses the game and stops the pause music.
     def unpause(self):
         self.is_paused = False
-        pygame.mixer.music.stop()  # stop the pause music
+        pygame.mixer.music.stop()
 
-    # Called for every event in main.py's event loop.
-    # ESC flips the pause state: paused -> unpaused, unpaused -> paused.
+    # Called by main.py for every event while a level is running.
+    # Works like MenuManager: step 1 turns the event into a name for
+    # what was clicked or pressed, and step 2 acts on that name.
     def handle_event(self, event):
-        # While settings is open, only settings gets the event.
+        # Step 1: while settings is open, only settings gets the event.
+        # ESC is checked before the buttons because it must also work
+        # while the game is running; that is how the player pauses.
+        clicked = None
         if self.showing_settings:
             clicked = self.settings.handle_event(event)
-            if clicked == "back":
-                self.showing_settings = False
-            return
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            if self.is_paused:
-                self.unpause()
-            else:
-                self.pause()
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            clicked = "esc"
         elif self.is_paused:
-            if self.resume_button.is_clicked(event):
-                self.unpause()
-            elif self.restart_button.is_clicked(event):
-                self.unpause()  # unpause before restarting so the game doesn't immediately pause again
-                self.restart = True  # main.py does the actual reset
-            elif self.settings_button.is_clicked(event):
-                self.showing_settings = True # main.py will open pause settings; the game stays paused
-            elif self.menu_button.is_clicked(event):
-                self.unpause()
-                self.go_to_menu = True  # main.py will switch to the main menu on the next frame
-            elif self.quit_button.is_clicked(event):
-                pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down
+            clicked = self.clicked_button(event)
 
-    # Draws the pause overlay and text if the game is paused.
+        # Step 2: one flat if/elif. When two branches share a name, the
+        # more specific one must come first, or it would never run.
+        if clicked == "esc" and self.is_paused:
+            self.unpause()
+        elif clicked == "esc":
+            self.pause()
+        elif clicked == "resume":
+            self.unpause()
+        elif clicked == "restart":
+            # Unpause first so the restarted level starts running.
+            # main.py does the actual reset when it sees the flag.
+            self.unpause()
+            self.restart = True
+        elif clicked == "settings":
+            self.showing_settings = True
+            self.difficulty_before = game_settings.difficulty
+        elif clicked == "back" and game_settings.difficulty != self.difficulty_before:
+            # A new difficulty restarts the level. The game stays
+            # paused so the player can press Resume when ready.
+            self.showing_settings = False
+            self.restart = True
+        elif clicked == "back":
+            self.showing_settings = False
+        elif clicked == "menu":
+            self.unpause()
+            self.go_to_menu = True
+        elif clicked == "quit":
+            # Post a QUIT event instead of closing here, so main.py's
+            # loop shuts the game down the normal way.
+            pygame.event.post(pygame.event.Event(pygame.QUIT))
+
+    # Returns the name of the pause button that was clicked, or None.
+    # Same shape as MainMenu.handle_event.
+    def clicked_button(self, event):
+        if self.resume_button.is_clicked(event):
+            return "resume"
+        elif self.restart_button.is_clicked(event):
+            return "restart"
+        elif self.settings_button.is_clicked(event):
+            return "settings"
+        elif self.menu_button.is_clicked(event):
+            return "menu"
+        elif self.quit_button.is_clicked(event):
+            return "quit"
+        return None
+
+    # Draws the pause screen while paused. Later blits cover earlier
+    # ones: the dim overlay first, then either the settings screen or
+    # the card with the title and buttons on top of it.
     def draw(self):
         if not self.is_paused:
             return
-        self.screen.blit(self.overlay)                          # dim the whole screen
+        self.screen.blit(self.overlay)
         if self.showing_settings:
-            self.settings.draw()                                # draw the pause settings screen
+            self.settings.draw()
             return
-        self.screen.blit(self.text_surface, self.text_rect)     # "Paused" on top
+        self.card.draw(self.screen)
+        self.screen.blit(self.text_surface, self.text_rect)
         self.resume_button.draw(self.screen)
         self.restart_button.draw(self.screen)
         self.menu_button.draw(self.screen)
