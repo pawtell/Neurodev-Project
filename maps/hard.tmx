@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="18" tilewidth="40" tileheight="40" infinite="0" nextlayerid="6" nextobjectid="48">
+ <tileset firstgid="1" source="simpletilesresized.tsx" />
+ <layer id="1" name="tiles" width="20" height="18">
+  <data encoding="csv">
+22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,24,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,22,23,23,23,23,23,23,23,23,23,23,23,23,23,24,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,22,23,23,23,23,23,23,23,23,23,23,23,23,23,24,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,16,16,0,0,0,0,0,0,0,0,0,0,0,16,
+16,22,23,23,23,23,23,23,23,23,23,23,23,23,23,24,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,16,
+16,0,0,0,0,0,0,22,24,0,0,0,0,16,16,0,0,0,0,16,
+22,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,24
+</data>
+ </layer>
+ <objectgroup id="2" name="collisions">
+  <object id="1" name="Ceiling" x="0" y="0" width="800" height="40" />
+  <object id="2" name="Left wall" x="0" y="40" width="40" height="640" />
+  <object id="3" name="Right wall" x="760" y="40" width="40" height="640" />
+  <object id="4" name="Top layer" x="40" y="160" width="600" height="40" />
+  <object id="5" name="2nd layer" x="160" y="320" width="600" height="40" />
+  <object id="6" name="3rd layer" x="40" y="480" width="600" height="40" />
+  <object id="7" name="Bottom layer" x="0" y="680" width="800" height="40" />
+  <object id="8" name="Step" x="240" y="440" width="80" height="40" />
+  <object id="9" name="Tall block" x="560" y="600" width="40" height="80" />
+  <object id="38" name="Jump 1 platform" x="520" y="640" width="40" height="40" />
+  <object id="39" name="Jump 2 platform" x="280" y="640" width="80" height="40" />
+ </objectgroup>
+ <objectgroup id="3" name="respawn">
+  <object id="10" name="Spawn" x="80" y="80" width="40" height="40" />
+ </objectgroup>
+ <objectgroup id="4" name="traps">
+  <object id="11" name="Top trap 1" x="200" y="140" width="40" height="20" />
+  <object id="12" name="Top trap 2" x="240" y="140" width="40" height="20" />
+  <object id="13" name="Top trap 3" x="440" y="140" width="40" height="20" />
+  <object id="14" name="Top trap 4" x="480" y="140" width="40" height="20" />
+  <object id="15" name="2nd layer trap 1" x="480" y="300" width="40" height="20" />
+  <object id="16" name="2nd layer trap 2" x="520" y="300" width="40" height="20" />
+  <object id="17" name="2nd layer trap 3" x="560" y="300" width="40" height="20" />
+  <object id="18" name="2nd layer trap 4" x="240" y="300" width="40" height="20" />
+  <object id="19" name="2nd layer trap 5" x="280" y="300" width="40" height="20" />
+  <object id="20" name="3rd layer trap 1" x="280" y="420" width="40" height="20" />
+  <object id="21" name="3rd layer trap 2" x="360" y="460" width="40" height="20" />
+  <object id="22" name="3rd layer trap 3" x="400" y="460" width="40" height="20" />
+  <object id="23" name="Bottom trap" x="640" y="660" width="40" height="20" />
+  <object id="40" name="Jump 1 trap 1" x="360" y="660" width="40" height="20" />
+  <object id="41" name="Jump 1 trap 2" x="400" y="660" width="40" height="20" />
+  <object id="42" name="Jump 1 trap 3" x="440" y="660" width="40" height="20" />
+  <object id="43" name="Jump 1 trap 4" x="480" y="660" width="40" height="20" />
+  <object id="44" name="Jump 2 trap 1" x="120" y="660" width="40" height="20" />
+  <object id="45" name="Jump 2 trap 2" x="160" y="660" width="40" height="20" />
+  <object id="46" name="Jump 2 trap 3" x="200" y="660" width="40" height="20" />
+  <object id="47" name="Jump 2 trap 4" x="240" y="660" width="40" height="20" />
+ </objectgroup>
+ <objectgroup id="5" name="coins">
+  <object id="28" name="Top coin 1" x="328" y="130" width="24" height="24" />
+  <object id="29" name="Top coin 2" x="608" y="130" width="24" height="24" />
+  <object id="30" name="2nd layer coin 1" x="688" y="290" width="24" height="24" />
+  <object id="31" name="2nd layer coin 2" x="408" y="290" width="24" height="24" />
+  <object id="32" name="2nd layer coin 3" x="176" y="290" width="24" height="24" />
+  <object id="33" name="3rd layer coin 1" x="248" y="410" width="24" height="24" />
+  <object id="34" name="3rd layer coin 2" x="328" y="450" width="24" height="24" />
+  <object id="35" name="3rd layer coin 3" x="598" y="450" width="24" height="24" />
+  <object id="36" name="Bottom coin 1" x="568" y="570" width="24" height="24" />
+  <object id="37" name="Bottom coin 2" x="88" y="650" width="24" height="24" />
+ </objectgroup>
+</map>
