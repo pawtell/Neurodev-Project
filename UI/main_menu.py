@@ -1,6 +1,7 @@
 import pygame
 from os.path import join
 from UI.button import Button
+import UI.main_settings
 
 # Main menu: tracks whether the menu is open,
 # and draws the cave background with the title and Start/Quit buttons.
@@ -24,7 +25,8 @@ class MainMenu:
 
         # Buttons: Start goes to level select, Quit closes the game
         self.start_button = Button("Start", (cx, cy + 60))
-        self.quit_button = Button("Quit", (cx, cy + 125))
+        self.settings_button = Button("Settings", (cx, cy + 120))
+        self.quit_button = Button("Quit", (cx, cy + 180))
 
 
     # Called for every event in main.py's event loop.
@@ -34,6 +36,10 @@ class MainMenu:
             return
         if self.start_button.is_clicked(event):
             self.active = False
+        elif self.settings_button.is_clicked(event):
+            self.active = False
+            self.open_settings = True
+            pass
         elif self.quit_button.is_clicked(event):
             pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down
 
@@ -45,4 +51,5 @@ class MainMenu:
         self.screen.blit(self.overlay, (0, 0))
         self.screen.blit(self.text_surface, self.text_rect)     # title on top
         self.start_button.draw(self.screen)
+        self.settings_button.draw(self.screen)
         self.quit_button.draw(self.screen)
