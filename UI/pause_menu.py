@@ -24,8 +24,7 @@ class PauseMenu:
         cx, cy = screen.get_rect().center
         self.text_rect = self.text_surface.get_rect(center=(cx, cy - 60))
 
-        # loads the music that will play during paused
-        #pygame.mixer.music.load("sfx/elevator.mp3")
+        
 
         # Buttons: Resume/Quit show while paused, Pause shows in the top-left while playing
         cx, cy = screen.get_rect().center
@@ -38,7 +37,17 @@ class PauseMenu:
         self.restart = False  # main.py checks this and restarts the game if True. Set to True when the Restart button is clicked.
         self.showing_settings = False  # True when the pause settings screen is open. While True, only the settings screen gets events.
         self.settings = MainSettings(screen, None)  # pause settings screen. Pass None for background so the frozen game shows through instead of the cave.
+        pygame.mixer.music.load(join('sfx', 'elevator.mp3'))  # load the pause music
 
+    # Pauses the game and starts the pause music.
+    def pause(self):
+        self.is_paused = True
+        pygame.mixer.music.play(-1)  # loop the pause music indefinitely
+
+    # Unpauses the game and stops the pause music.
+    def unpause(self):
+        self.is_paused = False
+        pygame.mixer.music.stop()  # stop the pause music
 
     # Called for every event in main.py's event loop.
     # ESC flips the pause state: paused -> unpaused, unpaused -> paused.
@@ -50,17 +59,20 @@ class PauseMenu:
                 self.showing_settings = False
             return
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            self.is_paused = not self.is_paused
+            if self.is_paused:
+                self.unpause()
+            else:
+                self.pause()
         elif self.is_paused:
             if self.resume_button.is_clicked(event):
-                self.is_paused = False
+                self.unpause()
             elif self.restart_button.is_clicked(event):
-                self.is_paused = False
+                self.unpause()  # unpause before restarting so the game doesn't immediately pause again
                 self.restart = True  # main.py does the actual reset
             elif self.settings_button.is_clicked(event):
                 self.showing_settings = True # main.py will open pause settings; the game stays paused
             elif self.menu_button.is_clicked(event):
-                self.is_paused = False 
+                self.unpause()
                 self.go_to_menu = True  # main.py will switch to the main menu on the next frame
             elif self.quit_button.is_clicked(event):
                 pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down

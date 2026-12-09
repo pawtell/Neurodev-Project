@@ -58,7 +58,8 @@ while running:
         if lvl_select.go_back:
             lvl_select.go_back = False
             menus.show_main_menu()
-        pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
+        if col is not None:
+            pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
             pause_menu.go_to_menu = False
             menus.show_main_menu()
