@@ -1,14 +1,12 @@
 import pygame
 from os.path import join
 from UI.button import Button
-import UI.main_settings
 
-# Main menu: tracks whether the menu is open,
-# and draws the cave background with the title and Start/Quit buttons.
+# Main menu: draws the cave background with the title and Start/Settings/Quit buttons.
+# MenuManager decides when this screen is showing.
 class MainMenu:
     def __init__(self, screen, background):
         self.screen = screen        # the game window to draw onto
-        self.active = True          # game starts on the main menu
         self.background = background
 
         # Darken the cave so the title and buttons are easy to read.
@@ -23,30 +21,25 @@ class MainMenu:
         cx, cy = screen.get_rect().center
         self.text_rect = self.text_surface.get_rect(center=(cx, cy - 60))
 
-        # Buttons: Start goes to level select, Quit closes the game
+        # Buttons: Start goes to level select, Settings opens settings, Quit closes the game
         self.start_button = Button("Start", (cx, cy + 60))
         self.settings_button = Button("Settings", (cx, cy + 120))
         self.quit_button = Button("Quit", (cx, cy + 180))
 
 
-    # Called for every event in main.py's event loop.
-    # Start closes the menu; Quit shuts the game down.
+    # Called by MenuManager for every event while this screen is showing.
+    # Returns the name of the button that was clicked, or None.
     def handle_event(self, event):
-        if not self.active:
-            return
         if self.start_button.is_clicked(event):
-            self.active = False
+            return "start"
         elif self.settings_button.is_clicked(event):
-            self.active = False
-            self.open_settings = True
-            pass
+            return "settings"
         elif self.quit_button.is_clicked(event):
             pygame.event.post(pygame.event.Event(pygame.QUIT))  # main.py's QUIT handling shuts down
+        return None
 
-    # Draws the menu if it's open.
+    # Draws the menu. MenuManager only calls this while the menu is showing.
     def draw(self):
-        if not self.active:
-            return
         self.screen.blit(self.background, (0, 0))
         self.screen.blit(self.overlay, (0, 0))
         self.screen.blit(self.text_surface, self.text_rect)     # title on top

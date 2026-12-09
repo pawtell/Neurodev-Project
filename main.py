@@ -2,7 +2,7 @@
 from logic import gameplay
 from setup import *
 from maps.mapsetup import draw_map, initialize_map
-from UI.main_menu import MainMenu
+from UI.menu_manager import MenuManager
 from UI.win_screen import WinScreen
 from sprites.player import SPAWN_MIDBOTTOM
 
@@ -11,7 +11,7 @@ col = None
 selected_map = None
 total_level_coins = 0
 level_complete = False
-main_menu = MainMenu(screen, background)
+menus = MenuManager(screen, background)
 win_screen = WinScreen(screen)
 
 
@@ -47,21 +47,27 @@ while running:
     for event in pygame.event.get():    # pygame.QUIT event means the user clicked X to close your window
         if event.type == pygame.QUIT:
             running = False
-        if main_menu.active:
-             main_menu.handle_event(event)
-             continue # skip the rest of the loop if we're in the main menu
+        if menus.is_active():
+            menus.handle_event(event)
+            continue # skip the rest of the loop if we're in the main menu
         new_map = lvl_select.handle_event(event)
         if new_map is not None:
             selected_map = new_map
             col, total_level_coins = start_level(selected_map)
             level_complete = False
+        if lvl_select.go_back:
+            lvl_select.go_back = False
+            menus.show_main_menu()
         pause_menu.handle_event(event)      # let the pause menu check for ESC (toggles pause on/off)
         if pause_menu.go_to_menu:
             pause_menu.go_to_menu = False
-            main_menu.active = True
+            menus.show_main_menu()
             lvl_select.state = True
             lvl_select.is_paused = True
             col = None
+        #if pause_menu.open_settings:
+        #    pause_menu.open_settings = False
+        #    menus.show_pause_settings()
         if pause_menu.restart:
             if selected_map is not None:
                 col, total_level_coins = start_level(selected_map)
@@ -69,12 +75,12 @@ while running:
             pause_menu.restart = False
             
   
-    if main_menu.active:
-        main_menu.draw()
+    if menus.is_active():
+        menus.draw()
     elif col is None:
             lvl_select.draw(screen)
     # ---------- GAME LOGIC: only runs when not paused ----------
-    if selected_map is not None and not main_menu.active and not lvl_select.state:
+    if selected_map is not None and not menus.is_active() and not lvl_select.state:
         draw_map(screen, selected_map, background)
         if not pause_menu.is_paused and not level_complete:
             gameplay(dt,col)

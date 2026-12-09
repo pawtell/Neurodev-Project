@@ -5,7 +5,6 @@ from UI.button import Button
 class MainSettings:
     def __init__(self, screen, background):
         self.screen = screen
-        self.active = False
         self.background = background
 
         # Darken the cave so the title and buttons are easy to read.
@@ -23,17 +22,18 @@ class MainSettings:
         # Buttons: Back goes back to main menu
         self.back_button = Button("Back", (cx, cy + 125))
 
+    # Called by MenuManager for every event while this screen is showing.
+    # Returns the name of the button that was clicked, or None.
     def handle_event(self, event):
-        if not self.active:
-            return
         if self.back_button.is_clicked(event):
-            self.active = False
-            self.back_to_menu = True
+            return "back"
+        return None
 
+    # Draws the settings screen. Used by MenuManager and by PauseMenu.
     def draw(self):
-        if not self.active:
-            return
-        self.screen.blit(self.background, (0, 0))
-        self.screen.blit(self.overlay, (0, 0))
+        # The pause menu passes None for background, so the frozen game shows through instead of the cave.
+        if self.background is not None:
+            self.screen.blit(self.background, (0, 0))
+            self.screen.blit(self.overlay, (0, 0))
         self.screen.blit(self.text_surface, self.text_rect)     # title on top
         self.back_button.draw(self.screen)
