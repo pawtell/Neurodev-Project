@@ -4,7 +4,7 @@ import game_settings
 from setup import *
 from maps.mapsetup import draw_map, initialize_map
 from UI.menu_manager import MenuManager
-from UI.win_screen import WinScreen
+#from UI.win_screen import WinScreen    # moved to MenuManager
 from sprites.player import SPAWN_MIDBOTTOM
 
 
@@ -13,7 +13,7 @@ selected_map = None
 total_level_coins = 0
 level_complete = False
 menus = MenuManager(screen, background, pause_menu)
-win_screen = WinScreen(screen)
+#win_screen = WinScreen(screen)    # moved to MenuManager
 
 
 def reset_player_stats():   #global to test, ok to move to its own file in the future
@@ -66,7 +66,7 @@ while running:
             
   
     # Handled once per frame, after all events, so a click on the pause
-    # menu or the death screen is acted on before anything is drawn.
+    # menu, death screen or win screen is acted on before drawing.
     if pause_menu.go_to_menu:
         pause_menu.go_to_menu = False
         menus.show_main_menu()
@@ -105,11 +105,13 @@ while running:
         trap_sprites.draw(screen)
         counter_for_coins.display(screen, total_level_coins)
         game_timer.display(screen)
-        if level_complete and not pause_menu.is_paused:
-            win_screen.draw()
+        #if level_complete and not pause_menu.is_paused:
+        #    win_screen.draw()
         pause_menu.draw()  # draw the pause overlay if paused
         if player_sprite.is_dead():
             menus.show_death_screen()   # the menus take over from the next frame
+        if level_complete:
+            menus.show_win_screen()     # same for the "Level Complete!" screen
 
     
 
