@@ -19,9 +19,10 @@ Software Engineering Project repo
 ## How to install, and play game: 
 
 download python 3.14 or later.
-open terminal, install dependencies. 
-    pip install pygame-ce pytmx
-    git clone https://github.com/pawtell/Neurodev-Project.git
+open terminal, install dependencies. <br>
+    pip install pygame-ce pytmx <br>
+    git clone https://github.com/pawtell/Neurodev-Project.git <br>
+    git clone https://github.com/bitcraft/pytmx <br>
     cd NueroDev-Project 
     py main.py 
 
